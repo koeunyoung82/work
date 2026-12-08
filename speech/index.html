@@ -104,7 +104,8 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
   <label class="fld" style="margin-top:16px"><span>3회차가 끝나면 나는</span><input data-f="d1_goal" placeholder="예: 떨지 않고 1분 동안 또박또박 말하는 사람"></label>
  </div>
 
- <div class="step"><span class="no">활동 4</span><h3>내 목소리 찾기</h3>
+ <div class="step"><span class="no">활동 4</span><h3>내 목소리 찾기: 편할 때 내 목소리</h3>
+  <p class="lead" style="font-size:15px">신경 쓰지 않고, 힘 빼고 편하게 말할 때 내 목소리는 어떤가요? 짝과 "어제 저녁 뭐 드셨어요?"처럼 수다 떨듯 30초 이야기해 보고, 그 느낌대로 골라요. 맞고 틀린 답은 없어요. 이게 내 '기본 목소리'예요.</p>
   <div id="d1_sliders"></div>
   <label class="fld"><span>"스-" 내쉬기 기록</span><small>4초 들이쉬고 2초 멈춘 뒤 몇 초까지 내쉬었나요?</small><input data-f="d1_breath" inputmode="numeric" placeholder="예: 18초"></label>
   <div class="fld"><span style="font-weight:600;display:block;margin-bottom:6px">짝이 붙여 준 내 목소리 형용사</span><div class="chips" data-f="d1_adj"></div></div>
@@ -380,7 +381,7 @@ addEventListener('hashchange',()=>{$('#sheet').classList.remove('open');route();
 /* 별점·슬라이더·칩 만들기 */
 const STAR=[['어휘','알맞은 낱말 고르기'],['제스처','손과 몸의 움직임'],['목소리','크기·높이·빠르기'],['표정','얼굴에 실리는 마음']];
 $('[data-f="d1_stars"]').innerHTML=STAR.map((s,i)=>`<div class="star"><b>${s[0]}</b><div class="dots" data-i="${i}">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${s[0]} ${n}점">${n}</button>`).join('')}</div></div>`).join('');
-const SL=[['high','높이','낮아요','높아요'],['loud','크기','작아요','커요'],['fast','빠르기','느려요','빨라요'],['ring','울림','목에 걸려요','가슴이 울려요']];
+const SL=[['high','높이','낮은 편','높은 편'],['loud','크기','작은 편','큰 편'],['fast','빠르기','느긋한 편','빠른 편'],['ring','울림','가볍고 얇은 편','묵직하게 울리는 편']];
 $('#d1_sliders').innerHTML=SL.map(s=>`<div class="sl"><b>${s[1]}</b><input type="range" min="1" max="5" step="1" value="3" data-f="d1_${s[0]}" aria-label="${s[1]}"><div class="ends"><span>${s[2]}</span><span>${s[3]}</span></div></div>`).join('');
 const ADJ=['따뜻한','믿음직한','밝은','차분한','또렷한','부드러운','힘 있는','다정한','시원한','편안한'];
 $('[data-f="d1_adj"]').innerHTML=ADJ.map(a=>`<button type="button" class="chip" data-a="${a}">${a}</button>`).join('');
@@ -504,7 +505,7 @@ $('#qz').onclick=e=>{const c=e.target.closest('.qc');if(!c)return;S.qz=S.qz||{};
 /* 제출 화면 */
 const today=()=>{const d=new Date();return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
 function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
- if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['내 목소리',SL.map(s=>s[1]+' '+(S['d1_'+s[0]]||3)).join(' · ')],['내쉬기 기록',v('d1_breath')],['짝이 붙여 준 형용사',(S.d1_adj||[]).join(', ')||'—'],['내 목소리의 강점',v('d1_strength')],['오늘 배운 한 문장',v('d1_learn')]]}
+ if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['편할 때 내 목소리',SL.map(s=>s[1]+' '+(S['d1_'+s[0]]||3)).join(' · ')],['내쉬기 기록',v('d1_breath')],['짝이 붙여 준 형용사',(S.d1_adj||[]).join(', ')||'—'],['내 목소리의 강점',v('d1_strength')],['오늘 배운 한 문장',v('d1_learn')]]}
  if(n===2){const r=S.qz||{},ok=Object.values(r).filter(x=>x==1).length,miss=QZ.filter((q,i)=>r[i]===0).map(q=>q[0]).join(', ');return[['발음 맞히기',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고치기 원칙 체크',RULES.filter((x,i)=>S['d2_r'+i]).length+' / '+RULES.length],['내 1분 원고',v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
  return[['사전 과제',PRE.filter((x,i)=>S['d3_p'+i]).length+' / '+PRE.length+' 완료'],['내 1분 30초 원고',v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['달라진 점',v('d3_diff')],['지금 내 목소리의 강점',v('d3_strength')],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
