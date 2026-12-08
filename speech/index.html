@@ -114,7 +114,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
  <div class="step"><span class="no">녹음</span><h3>비포 녹음</h3><p class="lead" style="font-size:15px">'바로 녹음'을 누르고 짝 소개를 읽어요. 처음 한 번은 마이크를 허용해 주세요. 녹음은 '휴대폰에 저장'으로 꼭 남겨 두세요. 3회차에 다시 들어요.</p><div class="rec"></div></div>
 
  <div class="step"><span class="no">마무리</span><h3>오늘 배운 한 문장</h3><label class="fld"><textarea data-f="d1_learn" placeholder="예: 떨림은 고장이 아니라 내 몸이 애쓰는 신호다." style="min-height:80px"></textarea></label></div>
- <div class="submit"><p>다 적었으면 제출 화면을 열어 캡처해 강사에게 보내 주세요.</p><button class="btn" data-sub="1">제출 화면 열기</button></div>
+ <div class="submit"><p>다 적었으면 제출 화면을 열고 카톡으로 강사에게 보내 주세요.</p><button class="btn" data-sub="1">제출 화면 열기</button></div>
 </div></section>
 
 <section class="view band" id="day2"><div class="wrap">
@@ -145,7 +145,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
 
  <div class="step"><span class="no">녹음</span><h3>리허설 녹음</h3><div class="rec"></div></div>
  <div class="step"><span class="no">마무리</span><h3>오늘 배운 한 문장</h3><label class="fld"><textarea data-f="d2_learn" style="min-height:80px" placeholder="예: 닭이는 [달기], 닭도는 [닥또]."></textarea></label></div>
- <div class="submit"><p>다 적었으면 제출 화면을 열어 캡처해 강사에게 보내 주세요.</p><button class="btn" data-sub="2">제출 화면 열기</button></div>
+ <div class="submit"><p>다 적었으면 제출 화면을 열고 카톡으로 강사에게 보내 주세요.</p><button class="btn" data-sub="2">제출 화면 열기</button></div>
 </div></section>
 
 <section class="view band" id="day3"><div class="wrap">
@@ -157,7 +157,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
   <label class="fld" style="margin-top:16px"><span>내 1분 30초 원고</span><small>띄어쓰기 빼고 약 400~450자예요.</small><textarea data-f="d3_script" data-meter="90" style="min-height:220px"></textarea></label>
   <div class="meter" data-for="d3_script"></div>
   <ul class="long" data-long="d3_script"></ul>
-  <button class="btn" data-copy="d3_script">카톡 보내기용 복사</button>
+  <button class="btn kakao" data-copy="d3_script">원고 카톡으로 보내기</button>
  </div>
 
  <div class="step"><span class="no">1교시</span><h3>다 같이 연습</h3>
@@ -175,7 +175,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
   <label class="fld"><span>지금 내 목소리의 강점</span><input data-f="d3_strength"></label>
  </div>
  <div class="step"><span class="no">마무리</span><h3>소감 한 문장</h3><label class="fld"><textarea data-f="d3_learn" style="min-height:80px"></textarea></label></div>
- <div class="submit"><p>다 적었으면 제출 화면을 열어 캡처해 강사에게 보내 주세요.</p><button class="btn" data-sub="3">제출 화면 열기</button></div>
+ <div class="submit"><p>다 적었으면 제출 화면을 열고 카톡으로 강사에게 보내 주세요.</p><button class="btn" data-sub="3">제출 화면 열기</button></div>
 </div></section>
 
 <style>
@@ -305,12 +305,12 @@ body.hide .p:not(.show)::after{content:"눌러 보기";position:absolute;inset:0
 .paper dl{margin:0}.paper dt{font-weight:700;color:#d7263d;font-size:12px;margin-top:8px}.paper dd{margin:2px 0 0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .paper .ft{margin-top:12px;padding-top:8px;border-top:1px dashed #ccc;font-size:12px;color:#5d5a55}
 .sheet .acts{max-width:440px;margin:12px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.sheet .acts .btn{background:#fff;color:#18181b;border-color:#fff}
+.sheet .acts .btn{background:#fff;color:#18181b;border-color:#fff}.sheet .acts .btn.main{background:#FEE500;border-color:#FEE500;color:#191919}.btn.kakao{background:#FEE500;border-color:#FEE500;color:#191919}
 .sheet .hint{max-width:440px;margin:10px auto 0;color:#fff;font-size:14px;text-align:center}
 </style>
 <footer class="band" style="border-top:1px solid var(--line);color:var(--sub);font-size:15px"><div class="wrap">원주영상미디어센터 미디어 스피치 · 강사 고은영<br>적은 내용은 이 휴대폰에만 저장돼요. 같은 휴대폰, 같은 앱으로 열어야 이어서 쓸 수 있어요.</div></footer>
 <div class="mini" id="mini"><b id="mclock">0:00.0</b><button id="mgo">시작</button><button id="mreset">처음</button></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><p class="hint">이 화면을 캡처해 강사에게 보내 주세요. 원고가 길면 '글로 복사'를 눌러 카톡에 붙여 넣어요.</p><div class="acts"><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><div class="acts"><button class="btn main" id="shSheet">카톡으로 보내기</button><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div><p class="hint">'카톡으로 보내기'를 누르고 카카오톡 → 강사 채팅방을 골라요. 공유 창이 안 뜨면 이 화면을 캡처해 보내요.</p></div>
 
 <script>
 {
@@ -324,6 +324,10 @@ const jo=(w,a,b)=>w+(hasB(w)?a:b);
 const toast=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1600)};
 async function copy(text,btn){try{await navigator.clipboard.writeText(text);toast(btn,'복사했어요')}catch(e){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(btn,'복사했어요')}catch(_){toast(btn,'길게 눌러 복사해요')}t.remove()}}
 
+let h2c=null;const loadH2C=()=>h2c||(h2c=new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';t.onload=()=>res(window.html2canvas);t.onerror=()=>{h2c=null;rej()};document.head.appendChild(t)}));
+async function share(text,files,btn){const data={text};if(files&&files.length&&navigator.canShare){try{if(navigator.canShare({files}))data.files=files}catch(e){}}
+ if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return;if(data.files){try{await navigator.share({text});return}catch(_){}}}}
+ copy(text,btn);setTimeout(()=>toast(btn,'복사했어요. 카톡에 붙여 넣어요'),50)}
 /* 탭 */
 const views=['day1','day2','day3','tools','notes'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'day1';$$('.view').forEach(x=>x.classList.toggle('cur',x.id===v));$$('.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v));mini()}
@@ -372,9 +376,10 @@ const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getF
 function show(r,blob,vid,len){const m=r.querySelector('.media');if(r._url)URL.revokeObjectURL(r._url);const url=r._url=URL.createObjectURL(blob);
  const t=blob.type||'',ext=/mp4|m4a|aac/.test(t)?(vid?'mp4':'m4a'):/webm/.test(t)?'webm':/quicktime/.test(t)?'mov':(vid?'mp4':'m4a');
  const nm=((S.name||'').trim()||'내목소리')+'_'+stamp()+'.'+ext;
- m.innerHTML=`<${vid?'video playsinline':'audio'} controls preload="metadata"></${vid?'video':'audio'}><div class="meta">${len?'길이 '+mmss(len):'녹음을 불러왔어요'}</div><div class="rates">${[0.8,1,1.2].map(x=>`<button class="btn" type="button" data-r="${x}">${x}배</button>`).join('')}<a class="btn" href="${url}" download="${esc(nm)}" style="text-decoration:none;display:inline-flex;align-items:center">휴대폰에 저장</a></div>`;
+ m.innerHTML=`<${vid?'video playsinline':'audio'} controls preload="metadata"></${vid?'video':'audio'}><div class="meta">${len?'길이 '+mmss(len):'녹음을 불러왔어요'}</div><div class="rates">${[0.8,1,1.2].map(x=>`<button class="btn" type="button" data-r="${x}">${x}배</button>`).join('')}<a class="btn" href="${url}" download="${esc(nm)}" style="text-decoration:none;display:inline-flex;align-items:center">휴대폰에 저장</a><button class="btn kakao" type="button" data-share="1">카톡으로 보내기</button></div>`;
  const a=m.querySelector('audio,video');a.src=url;a.onloadedmetadata=()=>{if(!len&&isFinite(a.duration))m.querySelector('.meta').textContent='길이 '+mmss(a.duration)};
- m.querySelector('.rates').onclick=e=>{if(e.target.dataset.r)a.playbackRate=+e.target.dataset.r}}
+ const file=blob instanceof File?blob:new File([blob],nm,{type:blob.type||'audio/mp4'});
+ m.querySelector('.rates').onclick=e=>{if(e.target.dataset.r)a.playbackRate=+e.target.dataset.r;if(e.target.dataset.share)share(`[녹음] ${(S.name||'').trim()} · ${today()}`,[file],e.target)}}
 async function recToggle(r,btn){const st=r.querySelector('.recst');
  if(REC&&REC.r===r){REC.mr.stop();return}
  if(REC){st.textContent='다른 칸에서 녹음 중이에요. 먼저 멈춰 주세요.';return}
@@ -460,12 +465,19 @@ function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
  if(n===2){const r=S.qz||{},ok=Object.values(r).filter(x=>x==1).length,miss=QZ.filter((q,i)=>r[i]===0).map(q=>q[0]).join(', ');return[['발음 맞히기',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고치기 원칙 체크',RULES.filter((x,i)=>S['d2_r'+i]).length+' / '+RULES.length],['내 1분 원고',v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
  return[['사전 과제',PRE.filter((x,i)=>S['d3_p'+i]).length+' / '+PRE.length+' 완료'],['내 1분 30초 원고',v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['달라진 점',v('d3_diff')],['지금 내 목소리의 강점',v('d3_strength')],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
-function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 내 목소리 연습장</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini()}
+function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 내 목소리 연습장</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
+let sheetFile=null,prepN=0;
+async function prepImg(){const my=++prepN;sheetFile=null;const b=$('#shSheet');b.textContent='준비 중…';
+ try{const h=await loadH2C();const c=await h($('#paper'),{scale:2,backgroundColor:'#ffffff',useCORS:true});const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(my===prepN&&blob)sheetFile=new File([blob],curSub+'회차_워크지_'+((S.name||'').trim()||'수강생')+'.png',{type:'image/png'})}catch(e){}
+ if(my===prepN)b.textContent='카톡으로 보내기'}
+const sheetText=()=>`[${curSub}회차 워크지] ${(S.name||'').trim()} · ${today()}\n\n`+items(curSub).map(([a,b])=>`■ ${a}\n${b}`).join('\n\n');
+$('#shSheet').onclick=e=>share(sheetText(),sheetFile?[sheetFile]:null,e.target);
 $$('[data-sub]').forEach(b=>b.onclick=()=>openSheet(+b.dataset.sub));
 $('#xSheet').onclick=()=>{$('#sheet').classList.remove('open');mini()};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet'){$('#sheet').classList.remove('open');mini()}};
-$('#cpSheet').onclick=e=>copy(`[${curSub}회차 워크지] ${(S.name||'').trim()} · ${today()}\n\n`+items(curSub).map(([a,b])=>`■ ${a}\n${b}`).join('\n\n'),e.target);
-$$('[data-copy]').forEach(b=>b.onclick=()=>copy(`[3회차 원고] ${(S.name||'').trim()}\n\n${S[b.dataset.copy]||''}`,b));
+$('#cpSheet').onclick=e=>copy(sheetText(),e.target);
+$$('[data-copy]').forEach(b=>b.onclick=()=>share(`[3회차 원고] ${(S.name||'').trim()}\n\n${S[b.dataset.copy]||''}`,null,b));
 
 route();
 }
