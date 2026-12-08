@@ -17,7 +17,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141416;--ink:#f2f1ee;--sub:#b3b0aa;--red:#ff5d6c;--blue:#8eabff;--soft:#1f1f24;--line:#34343b;--card:#1a1a1f}}
 :root[data-theme=dark]{--bg:#141416;--ink:#f2f1ee;--sub:#b3b0aa;--red:#ff5d6c;--blue:#8eabff;--soft:#1f1f24;--line:#34343b;--card:#1a1a1f}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:hidden;padding-bottom:100px;-webkit-text-size-adjust:100%}
+body{-webkit-user-select:text;user-select:text;margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:hidden;padding-bottom:100px;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;font-weight:800;line-height:1.2;margin:0 0 .5em}
 h2{font-size:clamp(26px,6vw,36px)}h3{font-size:20px;margin:1.6em 0 .4em}
 .band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
@@ -95,7 +95,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
 
  <div class="step"><span class="no">활동 2 · 1분 발표</span><h3>짝 소개 원고</h3>
   <label class="fld"><span>내 말투로 고쳐요</span><small>이름은 처음과 끝에 두 번 불러요. 이름 앞에서 한 박자 쉬어요.</small><textarea data-f="d1_intro" data-meter="60" style="min-height:180px"></textarea></label>
-  <div class="meter" data-for="d1_intro"></div><div class="itimer"><b class="iclock">0:00.0</b><button type="button" class="btn igo">시작</button><button type="button" class="btn ireset">처음</button></div>
+  <div class="pbar"><button type="button" class="btn sm" data-copyf="d1_intro">복사</button><button type="button" class="btn sm" data-paste="d1_intro">붙여넣기</button><button type="button" class="btn sm" data-clear="d1_intro">지우기</button></div><div class="meter" data-for="d1_intro"></div><div class="itimer"><b class="iclock">0:00.0</b><button type="button" class="btn igo">시작</button><button type="button" class="btn ireset">처음</button></div>
  </div>
 
  <div class="step"><span class="no">활동 3</span><h3>스피치의 네 가지 힘, 어제목표</h3>
@@ -130,10 +130,10 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
  </div>
 
  <div class="step"><span class="no">2교시</span><h3>1분 원고 만들기</h3>
-  <label class="fld"><span>원문 붙여 넣기</span><small>짝의 비평문이나 원주시 보도자료</small><textarea data-f="d2_src" placeholder="원문을 여기에 붙여 넣어요."></textarea></label><div class="pbar"><button type="button" class="btn sm" data-paste="d2_src">붙여넣기</button><button type="button" class="btn sm" data-clear="d2_src">지우기</button></div>
+  <label class="fld"><span>원문 붙여 넣기</span><small>짝의 비평문이나 원주시 보도자료</small><textarea data-f="d2_src" placeholder="원문을 여기에 붙여 넣어요."></textarea></label><div class="pbar"><button type="button" class="btn sm" data-copyf="d2_src">복사</button><button type="button" class="btn sm" data-paste="d2_src">붙여넣기</button><button type="button" class="btn sm" data-clear="d2_src">지우기</button></div><div class="ocr"><label class="btn main">사진·캡처에서 글자 가져오기<input type="file" accept="image/*" multiple data-ocr="d2_src" data-day="2"></label><p class="ocrst"></p><p class="why" style="font-size:14px">사진을 고르면 글자를 읽어 위 칸에 넣어 줘요. 고른 사진은 첨부 칸에도 들어가요. 더 정확하게 하려면 아이폰은 칸을 길게 눌러 '텍스트 스캔', 안드로이드는 사진을 구글 렌즈로 열어 '텍스트 복사'한 뒤 붙여 넣어요.</p></div>
   <p style="font-weight:600;margin:0 0 6px">이렇게 고쳐요</p>
   <ul class="check" id="d2_rules" style="margin-bottom:16px"></ul>
-  <label class="fld"><span>내 1분 원고</span><small>1분은 띄어쓰기 빼고 약 250~300자예요.</small><textarea data-f="d2_script" data-meter="60" style="min-height:200px"></textarea></label><div class="pbar"><button type="button" class="btn sm" data-paste="d2_script">붙여넣기</button><button type="button" class="btn sm" data-clear="d2_script">지우기</button></div>
+  <label class="fld"><span>내 1분 원고</span><small>1분은 띄어쓰기 빼고 약 250~300자예요.</small><textarea data-f="d2_script" data-meter="60" style="min-height:200px"></textarea></label><div class="pbar"><button type="button" class="btn sm" data-copyf="d2_script">복사</button><button type="button" class="btn sm" data-paste="d2_script">붙여넣기</button><button type="button" class="btn sm" data-clear="d2_script">지우기</button></div>
   <div class="meter" data-for="d2_script"></div>
   <ul class="long" data-long="d2_script"></ul>
  </div>
@@ -156,7 +156,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
 
  <div class="step"><span class="no">사전 과제</span><h3>3회차 전에 보내요</h3>
   <ul class="check" id="d3_pre"></ul>
-  <label class="fld" style="margin-top:16px"><span>내 1분 30초 원고</span><small>띄어쓰기 빼고 약 400~450자예요.</small><textarea data-f="d3_script" data-meter="90" style="min-height:220px"></textarea></label><div class="pbar"><button type="button" class="btn sm" data-paste="d3_script">붙여넣기</button><button type="button" class="btn sm" data-clear="d3_script">지우기</button></div>
+  <label class="fld" style="margin-top:16px"><span>내 1분 30초 원고</span><small>띄어쓰기 빼고 약 400~450자예요.</small><textarea data-f="d3_script" data-meter="90" style="min-height:220px"></textarea></label><div class="pbar"><button type="button" class="btn sm" data-copyf="d3_script">복사</button><button type="button" class="btn sm" data-paste="d3_script">붙여넣기</button><button type="button" class="btn sm" data-clear="d3_script">지우기</button></div><div class="ocr"><label class="btn main">사진·캡처에서 글자 가져오기<input type="file" accept="image/*" multiple data-ocr="d3_script" data-day="3"></label><p class="ocrst"></p><p class="why" style="font-size:14px">사진을 고르면 글자를 읽어 위 칸에 넣어 줘요. 고른 사진은 첨부 칸에도 들어가요. 더 정확하게 하려면 아이폰은 칸을 길게 눌러 '텍스트 스캔', 안드로이드는 사진을 구글 렌즈로 열어 '텍스트 복사'한 뒤 붙여 넣어요.</p></div>
   <div class="meter" data-for="d3_script"></div>
   <ul class="long" data-long="d3_script"></ul>
   <button class="btn kakao" data-copy="d3_script">원고 카톡으로 보내기</button>
@@ -286,7 +286,8 @@ body.hide .p:not(.show)::after{content:"눌러 보기";position:absolute;inset:0
 
 <style>
 .itimer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soft);border-radius:999px;padding:6px 6px 6px 18px;margin:12px 0;width:max-content;max-width:100%}.itimer b{font:800 24px "Gothic A1",sans-serif;font-variant-numeric:tabular-nums;min-width:4.3em}.itimer b.over{color:var(--red)}.itimer .btn{min-height:40px;padding:4px 16px}
-.pbar{display:flex;gap:8px;margin:-6px 0 14px}.btn.sm{min-height:38px;padding:4px 14px;font-size:14px}
+.ocr{margin:0 0 16px}.ocr label{position:relative;overflow:hidden}.ocr input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.ocrst{margin:8px 0 4px;font-weight:600;color:var(--blue);min-height:1.4em}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 14px}.btn.sm{min-height:38px;padding:4px 14px;font-size:14px}
 .att label{position:relative;overflow:hidden}.att input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}.thumbs div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}.thumbs button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .paper .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}.paper .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
@@ -339,6 +340,7 @@ let h2c=null;const loadH2C=()=>h2c||(h2c=new Promise((res,rej)=>{const t=documen
 async function share(text,files,btn){syncCopy(text);const data={text};if(files&&files.length&&navigator.canShare){try{if(navigator.canShare({files}))data.files=files}catch(e){}}
  if(navigator.share){try{await navigator.share(data)}catch(e){if(!(e&&e.name==='AbortError'))manual(text)}return}
  copy(text,btn)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copyf]');if(!b)return;const t=($(`[data-f="${b.dataset.copyf}"]`).value||'').trim();if(!t){toast(b,'복사할 글이 없어요');return}copy(t,b)});
 document.addEventListener('click',async e=>{const p=e.target.closest('[data-paste]'),c=e.target.closest('[data-clear]');const k=(p||c||{}).dataset;if(!k)return;const key=p?p.dataset.paste:c.dataset.clear,ta=$(`[data-f="${key}"]`);
  if(c){if(c.dataset.arm!=='1'){c.dataset.arm='1';toast(c,'한 번 더 누르면 지워요');setTimeout(()=>c.dataset.arm='',2500);return}c.dataset.arm='';ta.value='';ta.dispatchEvent(new Event('input'));return}
  try{const t=await navigator.clipboard.readText();if(!t){toast(p,'복사한 글이 없어요');return}const i=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,i)+t+ta.value.slice(ta.selectionEnd??i);ta.dispatchEvent(new Event('input'));toast(p,'붙여 넣었어요')}
@@ -348,12 +350,28 @@ $('#xManual').onclick=()=>$('#manual').classList.remove('open');
 const PICS={};let dbp=null;
 const db=()=>dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('mv-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 const dbDo=(mode,fn)=>db().then(d=>new Promise((res,rej)=>{const tx=d.transaction('f',mode);const q=fn(tx.objectStore('f'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}));
-function shrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
+function shrink(file,mx){mx=mx||1600;return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
 function paintPics(day){const box=$(`.att[data-day="${day}"] .thumbs`);if(!box)return;(PICS[day]||[]).forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});box.innerHTML=(PICS[day]||[]).map(p=>`<div><img src="${p.url}" alt="첨부 사진"><button type="button" data-del="${p.id}" aria-label="사진 지우기">×</button></div>`).join('')}
 $$('.att').forEach(a=>{const day=a.dataset.day;PICS[day]=[];
  a.querySelector('input').onchange=async e=>{for(const f of [...e.target.files]){const blob=await shrink(f);const rec={id:day+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),day,blob};PICS[day].push(rec);dbDo('readwrite',st=>st.put({id:rec.id,day,blob})).catch(()=>{})}e.target.value='';paintPics(day)};
  a.querySelector('.thumbs').onclick=e=>{const id=e.target.dataset.del;if(!id)return;PICS[day]=PICS[day].filter(p=>{if(p.id===id&&p.url)URL.revokeObjectURL(p.url);return p.id!==id});dbDo('readwrite',st=>st.delete(id)).catch(()=>{});paintPics(day)}});
 dbDo('readonly',st=>st.getAll()).then(rows=>{(rows||[]).sort((x,y)=>x.id<y.id?-1:1).forEach(r=>{(PICS[r.day]=PICS[r.day]||[]).push({id:r.id,day:r.day,blob:r.blob})});Object.keys(PICS).forEach(paintPics)}).catch(()=>{});
+/* 사진 속 글자 읽기 */
+let tessP=null,ocrW=null,ocrBusy=false;
+const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';t.onload=()=>res(window.Tesseract);t.onerror=()=>{tessP=null;rej(new Error('load'))};document.head.appendChild(t)}));
+let ocrSt=null;
+const cleanTxt=t=>t.replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.replace(/\s*\n\s*/g,' ').replace(/[ \t]+/g,' ').trim()).filter(Boolean).join('\n\n');
+document.addEventListener('change',async e=>{const inp=e.target.closest('[data-ocr]');if(!inp)return;const files=[...inp.files];inp.value='';if(!files.length)return;
+ const key=inp.dataset.ocr,day=inp.dataset.day,ta=$(`[data-f="${key}"]`),st=inp.closest('.ocr').querySelector('.ocrst');
+ if(ocrBusy){st.textContent='앞의 사진을 읽는 중이에요. 잠시만 기다려 주세요.';return}ocrBusy=true;ocrSt=st;
+ try{st.textContent='글자 읽는 도구를 준비하고 있어요. 처음 한 번은 30초쯤 걸려요.';const T=await loadTess();
+  if(!ocrW)ocrW=await T.createWorker(['kor','eng'],1,{logger:m=>{if(m.status==='recognizing text'&&ocrSt)ocrSt.textContent=`글자를 읽는 중 ${Math.round(m.progress*100)}%`}});
+  const out=[];for(let i=0;i<files.length;i++){st.textContent=`${i+1}/${files.length}번째 사진을 읽는 중`;const big=await shrink(files[i],2400);const r=await ocrW.recognize(big);const t=cleanTxt(r.data.text||'');if(t)out.push(t);
+   const small=await shrink(files[i]);const rec={id:day+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),day,blob:small};(PICS[day]=PICS[day]||[]).push(rec);dbDo('readwrite',x=>x.put({id:rec.id,day,blob:small})).catch(()=>{});paintPics(day)}
+  if(!out.length){st.textContent='글자를 찾지 못했어요. 글자가 크고 또렷한 사진으로 다시 해 보세요.'}
+  else{ta.value=(ta.value.trim()?ta.value.trim()+'\n\n':'')+out.join('\n\n');ta.dispatchEvent(new Event('input'));st.textContent='다 읽었어요. 틀린 글자가 있을 수 있으니 사진과 한 번 비교해 고쳐 주세요.'}}
+ catch(err){st.textContent='이 화면에서는 글자 읽기가 안 돼요. 아래 방법으로 복사해 붙여 넣어 주세요.'}
+ ocrBusy=false});
 /* 탭 */
 const views=['day1','day2','day3','tools','notes'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'day1';$$('.view').forEach(x=>x.classList.toggle('cur',x.id===v));$$('.tabs a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v));mini()}
