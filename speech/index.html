@@ -320,7 +320,7 @@ body.hide .p:not(.show)::after{content:"눌러 보기";position:absolute;inset:0
 <footer class="band" style="border-top:1px solid var(--line);color:var(--sub);font-size:15px"><div class="wrap">원주영상미디어센터 미디어 스피치 · 강사 고은영<br>적은 내용은 이 휴대폰에만 저장돼요. 같은 휴대폰, 같은 앱으로 열어야 이어서 쓸 수 있어요.</div></footer>
 
 <div class="sheet" id="manual" role="dialog" aria-label="직접 복사"><div class="paper"><h4 style="margin:0 0 8px;font:800 18px 'Gothic A1',sans-serif">아래 글을 복사해요</h4><p style="margin:0 0 8px;color:#5d5a55">칸을 길게 눌러 '전체 선택' → '복사'를 누르고 카톡에 붙여 넣어요.</p><textarea id="manualTxt" readonly style="width:100%;min-height:240px;font-size:16px;border:1px solid #ccc;border-radius:10px;padding:10px;color:#18181b;background:#fff"></textarea></div><div class="acts"><button class="btn" id="xManual">닫기</button></div></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><div class="acts"><button class="btn main" id="shSheet">카톡으로 보내기</button><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div><p class="hint">'카톡으로 보내기'를 누르고 카카오톡 → 강사 채팅방을 골라요. 공유 창이 안 뜨면 이 화면을 캡처해 보내요.</p></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><div class="acts"><button class="btn main" id="shSheet">PDF로 카톡 보내기</button><button class="btn" id="pdfSheet">PDF 저장</button><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div><p class="hint">'PDF로 카톡 보내기'를 누르고 카카오톡 → 강사 채팅방을 골라요. 첨부 사진도 PDF 뒤쪽에 함께 들어가요. 공유 창이 안 뜨면 'PDF 저장' 후 카톡에서 파일로 보내요.</p></div>
 
 <script>
 {
@@ -510,12 +510,26 @@ function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
 let curSub=1;
 function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';const pics=(PICS[n]||[]);pics.forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});const note=(S['d'+n+'_note']||'').trim();$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${note?`<dt>덧붙일 말</dt><dd>${esc(note)}</dd>`:''}${pics.length?`<dt>첨부 사진 ${pics.length}장</dt><dd><div class="pics">${pics.map(p=>`<img src="${p.url}" alt="">`).join('')}</div></dd>`:''}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 내 목소리 연습장</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
 let sheetFile=null,prepN=0;
-async function prepImg(){const my=++prepN;sheetFile=null;const b=$('#shSheet');b.textContent='준비 중…';
+let pdfFile=null,jsp=null;
+const loadPDF=()=>jsp||(jsp=new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';t.onload=()=>res(window.jspdf.jsPDF);t.onerror=()=>{jsp=null;rej()};document.head.appendChild(t)}));
+const blobImg=blob=>new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(u);res(c)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
+async function makePDF(c,n){const P=await loadPDF();const pdf=new P({unit:'mm',format:'a4'});const W=190,H=277;let first=true;
+ const put=(cv)=>{const r=Math.min(W/cv.width,H/cv.height);const w=cv.width*r,h=cv.height*r;if(!first)pdf.addPage();first=false;pdf.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',10+(W-w)/2,10,w,h)};
+ const sliceH=Math.floor(c.width*H/W);
+ for(let y=0;y<c.height;y+=sliceH){const h=Math.min(sliceH,c.height-y);const t=document.createElement('canvas');t.width=c.width;t.height=h;const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,t.width,h);g.drawImage(c,0,y,c.width,h,0,0,c.width,h);put(t)}
+ for(const p of (PICS[n]||[])){try{put(await blobImg(p.blob))}catch(e){}}
+ return new File([pdf.output('blob')],n+'회차_워크지_'+((S.name||'').trim()||'수강생')+'.pdf',{type:'application/pdf'})}
+async function prepImg(){const my=++prepN;sheetFile=null;pdfFile=null;const b=$('#shSheet'),d=$('#pdfSheet');b.textContent=d.textContent='준비 중…';
  try{const h=await loadH2C();const c=await h($('#paper'),{scale:2,backgroundColor:'#ffffff',useCORS:true});const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-  if(my===prepN&&blob)sheetFile=new File([blob],curSub+'회차_워크지_'+((S.name||'').trim()||'수강생')+'.png',{type:'image/png'})}catch(e){}
- if(my===prepN)b.textContent='카톡으로 보내기'}
+  if(my===prepN&&blob)sheetFile=new File([blob],curSub+'회차_워크지_'+((S.name||'').trim()||'수강생')+'.png',{type:'image/png'});
+  const f=await makePDF(c,curSub);if(my===prepN)pdfFile=f}catch(e){}
+ if(my===prepN){b.textContent='PDF로 카톡 보내기';d.textContent='PDF 저장'}}
+function saveFile(file,btn){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(btn,'저장했어요')}
 const sheetText=()=>`[${curSub}회차 워크지] ${(S.name||'').trim()} · ${today()}\n\n`+items(curSub).map(([a,b])=>`■ ${a}\n${b}`).join('\n\n');
-$('#shSheet').onclick=e=>{const pics=(PICS[curSub]||[]).map((p,i)=>new File([p.blob],curSub+'회차_첨부'+(i+1)+'.jpg',{type:p.blob.type||'image/jpeg'}));const files=[...(sheetFile?[sheetFile]:[]),...pics];share(sheetText()+((S['d'+curSub+'_note']||'').trim()?`\n\n■ 덧붙일 말\n${S['d'+curSub+'_note'].trim()}`:''),files.length?files:null,e.target)};
+const noteTxt=()=>((S['d'+curSub+'_note']||'').trim()?`\n\n■ 덧붙일 말\n${S['d'+curSub+'_note'].trim()}`:'');
+$('#shSheet').onclick=e=>{if(pdfFile){share(sheetText()+noteTxt(),[pdfFile],e.target);return}
+ const pics=(PICS[curSub]||[]).map((p,i)=>new File([p.blob],curSub+'회차_첨부'+(i+1)+'.jpg',{type:p.blob.type||'image/jpeg'}));const files=[...(sheetFile?[sheetFile]:[]),...pics];share(sheetText()+noteTxt(),files.length?files:null,e.target)};
+$('#pdfSheet').onclick=e=>{if(pdfFile)saveFile(pdfFile,e.target);else if(sheetFile)saveFile(sheetFile,e.target);else toast(e.target,'화면을 캡처해 주세요')};
 $$('[data-sub]').forEach(b=>b.onclick=()=>openSheet(+b.dataset.sub));
 $('#xSheet').onclick=()=>{$('#sheet').classList.remove('open');mini()};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet'){$('#sheet').classList.remove('open');mini()}};
