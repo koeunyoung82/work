@@ -1,0 +1,13 @@
+{
+  "name": "글이 말이 되는 순간",
+  "short_name": "미디어 스피치",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#d7263d",
+  "theme_color": "#d7263d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
