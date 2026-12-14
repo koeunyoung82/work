@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내 목소리 연습장</title>
-<meta name="claude:search" content="미디어 스피치 수강생용 회차별 워크지입니다. 짝 인터뷰로 소개 원고를 만들고, 1분 원고를 고치고, 끊어 읽기를 표시하고, 휴대폰으로 녹음하거나 녹화한 목소리를 비포·애프터로 들어 봅니다. 휴대폰 마이크로 목소리 높이와 빠르기를 재서 결과를 풀이해 주고, 잰말놀이를 들어 볼 수 있습니다. 회차마다 제출 화면과 녹음을 강사에게 보내며, 스톱워치와 발음 노트가 함께 들어 있습니다.">
+<meta name="claude:search" content="미디어 스피치 수강생용 회차별 워크지입니다. 짝 인터뷰로 소개 원고를 만들고, 1분 원고를 고치고, 끊어 읽기를 표시하고, 휴대폰으로 녹음하거나 녹화한 목소리를 비포·애프터로 들어 봅니다. 잰말놀이 샘플을 들어 볼 수 있습니다. 회차마다 제출 화면과 녹음을 강사에게 보내며, 스톱워치와 발음 노트가 함께 들어 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -102,25 +102,6 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
   <p class="lead" style="font-size:15px">지금 나는 몇 점일까요? 1점은 아직, 5점은 자신 있어요.</p>
   <div class="stars" data-f="d1_stars"></div>
   <label class="fld" style="margin-top:16px"><span>3회차가 끝나면 나는</span><input data-f="d1_goal" placeholder="예: 떨지 않고 1분 동안 또박또박 말하는 사람"></label>
- </div>
-
- <div class="step"><span class="no">활동 4</span><h3>내 목소리 찾기: 편할 때 내 목소리</h3>
-  <p class="lead" style="font-size:15px">신경 쓰지 않고 힘 빼고 말할 때의 목소리가 내 '기본 목소리'예요. 휴대폰 마이크와 타이머로 재 보고, 아래 결과를 보며 짝과 이야기해요. 맞고 틀린 답은 없어요.</p>
-  <div class="vm">
-  <div class="vrow"><h4>① 높이와 크기 재기</h4><p class="why">조용한 곳에서 휴대폰을 입에서 한 뼘 떨어뜨리고 재요. 처음 한 번은 마이크를 허용해 주세요.</p>
-   <div class="vbtns"><button type="button" class="btn main" data-meas="calm">편하게 말하며 재기 (5초)</button><button type="button" class="btn" data-meas="read">예문 읽으며 재기 (5초)</button></div>
-   <p class="vst" id="vst"></p>
-   <p class="why">편하게: “음~ 네, 맞아요. 오늘 날씨 좋네요.”처럼 대답하듯 말해요. 예문: 아래 ③의 글을 읽어요.</p></div>
-  <div class="vrow"><h4>② 거리 테스트</h4><p class="why">짝이 교실 맨 뒤에 서서 들어 줘요.</p><div class="chips" data-one="d1_dist"><button type="button" class="chip" data-v="1">1단계 · 옆 사람만</button><button type="button" class="chip" data-v="2">2단계 · 가운데까지</button><button type="button" class="chip" data-v="3">3단계 · 맨 뒤까지 또렷</button></div></div>
-  <div class="vrow"><h4>③ 빠르기 · 예문 읽기</h4><p class="why">‘읽기 시작’을 누르고 소리 내어 읽은 뒤, 다 읽으면 다시 눌러요.</p><p class="sample" id="sampleTxt"></p><div class="vbtns"><button type="button" class="btn main" id="spGo">읽기 시작</button><b class="vclock" id="spClock">0.0초</b></div></div>
-  <div class="vrow"><h4>④ 숨 · “스—” 내쉬기</h4><p class="why">4초 들이쉬고 2초 멈춘 뒤, 내쉬기 시작할 때 누르고 숨이 끝나면 다시 눌러요.</p><div class="vbtns"><button type="button" class="btn main" id="brGo">내쉬기 시작</button><b class="vclock" id="brClock">0.0초</b></div></div>
-  <div class="vrow"><h4>⑤ 울림과 소리의 방향</h4><p class="why">“음—” 허밍한 뒤 “안녕하세요”를 말하며 손을 대 봐요. 떨림이 느껴지는 곳을 모두 골라요. 떨림을 느끼는 곳은 소리가 만들어지는 곳이 아니라 울림을 느끼는 곳이에요.</p>
-   <div class="chips" data-multi="d1_ring"><button type="button" class="chip" data-v="목">목 안쪽</button><button type="button" class="chip" data-v="가슴">가슴</button><button type="button" class="chip" data-v="코·입술">코·입술 주변</button></div>
-   <p class="why" style="margin-top:12px">짝이 들어 주기: 내 소리는 어느 쪽인가요?</p><div class="chips" data-one="d1_dir"><button type="button" class="chip" data-v="앞">앞으로 나가요</button><button type="button" class="chip" data-v="중간">중간이에요</button><button type="button" class="chip" data-v="뒤">뒤로 먹어요</button></div></div>
-  <div class="vres" id="vres"></div>
- </div>
-  <div class="fld"><span style="font-weight:600;display:block;margin-bottom:6px">짝이 붙여 준 내 목소리 형용사</span><div class="chips" data-f="d1_adj"></div></div>
-  <label class="fld"><span>내 목소리의 강점 한 줄</span><input data-f="d1_strength" placeholder="예: 낮고 차분해서 믿음이 가요"></label>
  </div>
 
  <div class="step"><span class="no">녹음</span><h3>비포 녹음</h3><p class="lead" style="font-size:15px">'바로 녹음'을 누르고 짝 소개를 읽어요. 처음 한 번은 마이크를 허용해 주세요. 녹음은 '휴대폰에 저장'으로 꼭 남겨 두세요. 3회차에 다시 들어요.</p><div class="rec" data-slot="b1"></div></div>
@@ -404,8 +385,6 @@ addEventListener('hashchange',()=>{$('#sheet').classList.remove('open');route();
 const STAR=[['어휘','알맞은 낱말 고르기'],['제스처','손과 몸의 움직임'],['목소리','크기·높이·빠르기'],['표정','얼굴에 실리는 마음']];
 $('[data-f="d1_stars"]').innerHTML=STAR.map((s,i)=>`<div class="star"><b>${s[0]}</b><div class="dots" data-i="${i}">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${s[0]} ${n}점">${n}</button>`).join('')}</div></div>`).join('');
 const SL=[['high','높이','낮은 편','높은 편'],['loud','크기','작은 편','큰 편'],['fast','빠르기','느긋한 편','빠른 편'],['ring','울림','가볍고 얇은 편','묵직하게 울리는 편']];
-const ADJ=['따뜻한','믿음직한','밝은','차분한','또렷한','부드러운','힘 있는','다정한','시원한','편안한'];
-$('[data-f="d1_adj"]').innerHTML=ADJ.map(a=>`<button type="button" class="chip" data-a="${a}">${a}</button>`).join('');
 const RULES=['한 문장에 한 가지 생각만 (40자 안쪽)','어려운 한자어는 쉬운 말로','숫자는 둥글게 (1만 2천여 명)','영어 표현은 우리말로','첫 문장에 가장 중요한 말','끝말은 내 입말로 (~습니다, ~해요)'];
 $('#d2_rules').innerHTML=RULES.map((r,i)=>`<li><label><input type="checkbox" data-f="d2_r${i}">${r}</label></li>`).join('');
 const PRE=['받은 비평문을 읽고 핵심 한 가지를 골랐어요','1분 30초 원고(약 400~450자)를 썼어요','원고를 강사에게 카톡으로 보냈어요','원고를 읽어 녹음했어요','녹음 파일을 강사에게 보냈어요','강사 피드백을 받아 원고를 고쳤어요'];
@@ -418,8 +397,6 @@ $$('[data-f]').forEach(el=>{const k=el.dataset.f;
  else if(el.matches('input,textarea')){if(S[k]!=null)el.value=S[k];el.addEventListener('input',()=>{S[k]=el.value;save();if(el.dataset.meter)meter(el)})}});
 const paintStars=()=>$$('[data-f="d1_stars"] .dots').forEach(d=>{const v=(S.d1_stars||[])[d.dataset.i]||0;d.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=v))});
 $('[data-f="d1_stars"]').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.d1_stars=S.d1_stars||[0,0,0,0];S.d1_stars[b.parentNode.dataset.i]=+b.dataset.n;save();paintStars()};paintStars();
-const paintAdj=()=>$$('.chip').forEach(c=>c.classList.toggle('on',(S.d1_adj||[]).includes(c.dataset.a)));
-$('[data-f="d1_adj"]').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const a=S.d1_adj||[];const i=a.indexOf(c.dataset.a);i<0?a.push(c.dataset.a):a.splice(i,1);S.d1_adj=a;save();paintAdj()};paintAdj();
 
 /* 원고 시간 */
 function meter(el){const k=el.dataset.f,goal=+el.dataset.meter,n=el.value.replace(/\s/g,'').length,s=n/280*60,d=s-goal;const m=$(`.meter[data-for="${k}"]`);
@@ -524,54 +501,6 @@ function paintQz(){const r=S.qz||{};$$('.qc').forEach(c=>{const i=c.dataset.i,v=
  const vals=Object.values(r).filter(v=>v!=='');$('#qzScore').innerHTML=vals.length?`<span><b>${vals.filter(v=>v==1).length} / ${QZ.length}</b> 맞혔어요</span>`:''}
 $('#qz').onclick=e=>{const c=e.target.closest('.qc');if(!c)return;S.qz=S.qz||{};const i=c.dataset.i;if(e.target.classList.contains('rv')){S.qz[i]=S.qz[i]??''}else if(e.target.dataset.o!=null){S.qz[i]=+e.target.dataset.o}else return;save();paintQz()};paintQz();
 
-/* 내 목소리 재기 */
-const SAMPLE='원주에는 사계절이 또렷한 산과 강이 있습니다. 봄에는 치악산 자락에 진달래가 피고, 여름에는 섬강을 따라 시원한 바람이 붑니다. 가을이 오면 반계리 은행나무가 노랗게 물들어 사람들을 부르고, 겨울에는 하얀 눈이 도시를 조용히 덮습니다. 골목마다 오래된 가게와 새로 생긴 카페가 나란히 서 있고, 시장에서는 갓 지은 떡 냄새가 사람들을 불러 모읍니다. 이웃이 건네는 인사 한마디에 하루가 조금 더 따뜻해집니다. 오늘 우리는 이 도시에서 듣고, 보고, 느낀 것을 내 목소리로 전해 보려고 합니다. 천천히 숨을 고르고, 한 문장씩 또박또박 읽어 보세요. 내 목소리가 생각보다 따뜻하고 단단하다는 것을 알게 될 거예요.';
-const SAMPLE_N=SAMPLE.replace(/\s/g,'').length;
-$('#sampleTxt').textContent=SAMPLE;
-function acf(buf,sr){let n=buf.length,r1=0,r2=n-1;for(let i=0;i<n/2;i++)if(Math.abs(buf[i])<0.2){r1=i;break}for(let i=1;i<n/2;i++)if(Math.abs(buf[n-i])<0.2){r2=n-i;break}
- const b=buf.slice(r1,r2),m=b.length;if(m<200)return -1;const c=new Float32Array(m);for(let i=0;i<m;i++){let t=0;for(let j=0;j<m-i;j++)t+=b[j]*b[j+i];c[i]=t}
- let d=0;while(d<m-1&&c[d]>c[d+1])d++;let mv=-1,mp=-1;for(let i=d;i<m;i++)if(c[i]>mv){mv=c[i];mp=i}if(mp<=0||mp>=m-1)return -1;
- const x1=c[mp-1],x2=c[mp],x3=c[mp+1],A=(x1+x3-2*x2)/2,B=(x3-x1)/2;const T=A?mp-B/(2*A):mp;return sr/T}
-let measBusy=false;
-async function measure(kind,btn){if(measBusy)return;const st=$('#vst');
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent='이 화면에서는 마이크로 잴 수 없어요. 깃허브 주소로 Safari나 크롬에서 열어 주세요.';return}
- const AC=window.AudioContext||window.webkitAudioContext;if(!AC){st.textContent='이 브라우저에서는 잴 수 없어요.';return}
- const ac=new AC();let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){ac.close();st.textContent='마이크를 쓸 수 없어요. 마이크 사용을 허용해 주세요.';return}
- measBusy=true;btn.classList.add('on');try{await ac.resume()}catch(e){}
- const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=2048;src.connect(an);const buf=new Float32Array(an.fftSize),ps=[],ds=[],t0=performance.now();
- await new Promise(res=>{const iv=setInterval(()=>{an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;const r=Math.sqrt(q/buf.length);
-  if(r>0.01){ds.push(20*Math.log10(r));const f=acf(buf,ac.sampleRate);if(f>60&&f<500)ps.push(f)}
-  const left=5-(performance.now()-t0)/1000;st.textContent='● 재는 중 '+Math.max(0,left).toFixed(1)+'초 · 지금 '+(ps.length?Math.round(ps[ps.length-1])+'Hz':'—');if(left<=0){clearInterval(iv);res()}},100)});
- stream.getTracks().forEach(t=>t.stop());try{ac.close()}catch(e){}btn.classList.remove('on');measBusy=false;
- if(ps.length<8){st.textContent='소리가 잘 안 잡혔어요. 조금 더 크게, 휴대폰을 가까이 대고 다시 재 봐요.';return}
- const sorted=[...ps].sort((x,y)=>x-y);S['d1_hz_'+kind]=Math.round(sorted[Math.floor(sorted.length/2)]);S['d1_db_'+kind]=Math.round(ds.reduce((x,y)=>x+y,0)/ds.length);save();
- st.textContent=(kind==='calm'?'편할 때':'예문 읽을 때')+' 높이를 쟀어요.';renderRes()}
-$$('[data-meas]').forEach(b=>b.onclick=()=>measure(b.dataset.meas,b));
-function stopwatchBtn(btn,clock,key,label){let t0=0,iv=0;const fmtS=x=>x.toFixed(1)+'초';if(S[key])clock.textContent=fmtS(S[key]);
- btn.onclick=()=>{if(iv){clearInterval(iv);iv=0;const sec=(performance.now()-t0)/1000;S[key]=Math.round(sec*10)/10;save();clock.textContent=fmtS(S[key]);btn.textContent='다시 재기';btn.classList.add('main');renderRes();return}
-  t0=performance.now();btn.textContent='멈추기';iv=setInterval(()=>clock.textContent=fmtS((performance.now()-t0)/1000),100)}}
-stopwatchBtn($('#spGo'),$('#spClock'),'d1_read_sec');stopwatchBtn($('#brGo'),$('#brClock'),'d1_breath_sec');
-function chipGroups(){$$('[data-one]').forEach(g=>{const k=g.dataset.one;g.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',String(S[k])===c.dataset.v))});
- $$('[data-multi]').forEach(g=>{const k=g.dataset.multi,a=S[k]||[];g.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',a.includes(c.dataset.v)))})}
-document.addEventListener('click',e=>{const c=e.target.closest('[data-one] .chip,[data-multi] .chip');if(!c)return;const g=c.parentNode;
- if(g.dataset.one){const k=g.dataset.one;S[k]=S[k]===c.dataset.v?'':c.dataset.v}else{const k=g.dataset.multi,a=S[k]||[],i=a.indexOf(c.dataset.v);i<0?a.push(c.dataset.v):a.splice(i,1);S[k]=a}save();chipGroups();renderRes()});
-function vRows(){const R=[],calm=S.d1_hz_calm,read=S.d1_hz_read;
- R.push(['편할 때 높이',calm?'약 '+calm+'Hz':'아직 안 쟀어요',calm?'편하게 말할 때의 기본 높이예요. 읽을 때도 이 높이에서 시작해요.':'① ‘편하게 말하며 재기’를 눌러요.']);
- let rc='② ‘예문 읽으며 재기’를 눌러요.';if(read){const d=calm?read-calm:null;rc=d===null?'편할 때도 재 보면 비교할 수 있어요.':d>20?'편할 때보다 '+d+'Hz 높아요. 긴장하면 목소리가 떠요. 첫 문장을 편한 높이로 시작해 보세요.':d<-20?'편할 때보다 '+(-d)+'Hz 낮아요. 일부러 깔고 있지 않은지 들어 보세요.':'편한 높이를 잘 지키고 있어요.'}
- R.push(['읽을 때 높이',read?'약 '+read+'Hz':'아직 안 쟀어요',rc]);
- const db=S.d1_db_read??S.d1_db_calm;R.push(['크기(마이크)',db==null?'아직 안 쟀어요':db<-38?'작은 편':db>-24?'큰 편':'알맞은 편',db==null?'①에서 함께 재요.':(db<-38?'숨을 더 쓰고 입을 크게 열어 봐요.':db>-24?'마이크 앞에서는 한 뼘 떨어져요.':'듣기 좋은 크기예요.')+' 휴대폰마다 달라 참고만 해요.']);
- const dist={1:['1단계','옆 사람까지만 들려요. 맨 뒤 사람에게 말을 건넨다고 생각해요.'],2:['2단계','가운데까지 닿아요. 끝말까지 힘을 이어 가요.'],3:['3단계','맨 뒤까지 또렷해요. 아주 좋아요.']}[S.d1_dist];
- R.push(['거리 테스트',dist?dist[0]:'아직',dist?dist[1]:'② 짝과 함께 해요.']);
- const sec=S.d1_read_sec>=15?S.d1_read_sec:0,cpm=sec?Math.round(SAMPLE_N/sec*60):0;
- R.push(['빠르기',cpm?'1분에 약 '+cpm+'자':S.d1_read_sec?'다시 재 주세요':'아직 안 쟀어요',cpm?(cpm<260?'느긋한 편이에요. 정보가 많지 않은 곳은 조금 당겨 보세요.':cpm>310?'빠른 편이에요. 쉼표마다 반 박자 쉬어 보세요.':'알맞아요. 방송 낭독에 좋은 속도예요.')+' (예문 '+SAMPLE_N+'자를 '+sec+'초에 읽음)':S.d1_read_sec?'너무 빨리 멈췄어요. 예문을 끝까지 읽고 눌러요.':'③ 예문을 읽으며 재요.']);
- const br=S.d1_breath_sec;R.push(['숨',br?br+'초':'아직 안 쟀어요',br?(br<10?'짧은 편이에요. 배 쪽으로 천천히 들이쉬는 연습을 해 봐요.':br<20?'보통이에요. 조금씩 늘려 봐요.':'길게 잘 내쉬어요.'):'④ “스—” 내쉬기를 재요.']);
- const ring=S.d1_ring||[];const rt=[];if(ring.includes('목')&&ring.length===1)rt.push('목에 힘이 들어갔을 수 있어요. 하품하듯 목 안을 열어 보세요.');if(ring.includes('가슴'))rt.push('낮은 음에서 편안하게 울려요.');if(ring.includes('코·입술'))rt.push('소리가 앞쪽에서 울리고 있어요.');
- R.push(['울림',ring.length?ring.join(', '):'아직',rt.join(' ')||'⑤ 떨림이 느껴지는 곳을 골라요.']);
- const dir={앞:'또렷하게 앞으로 나가요.',중간:'입을 조금 더 열면 앞으로 나가요.',뒤:'혀가 뒤로 말리거나 턱에 힘이 들어가지 않았는지 봐요. “음—마” 허밍으로 소리를 앞으로 보내 봐요.'}[S.d1_dir];
- R.push(['소리 방향',S.d1_dir?S.d1_dir+'쪽':'아직',dir||'⑤ 짝이 들어 줘요.']);return R}
-function renderRes(){$('#vres').innerHTML='<h4>내 목소리 결과</h4>'+vRows().map(r=>`<div class="vr"><b>${r[0]}</b><span>${esc(r[1])}</span><i>${esc(r[2])}</i></div>`).join('')+'<p class="ref">참고: 편하게 말할 때 높이는 흔히 성인 여성 165~255Hz, 성인 남성 85~155Hz 안팎이에요. 높고 낮음은 좋고 나쁨이 아니에요. 빠르기는 이 수업에서 1분에 260~310자를 알맞은 범위로 잡았어요. 숨 시간도 수업용 참고 기준이에요.</p>'}
-chipGroups();renderRes();
-
 /* 잰말놀이 */
 const TW=[['간장 공장 공장장은 강 공장장이고 된장 공장 공장장은 공 공장장이다.','ㅇ 받침, 비슷한 말 구별하기'],
  ['경찰청 쇠창살 외철창살 검찰청 쇠창살 쌍철창살','ㅊ 거센소리와 ㅆ 된소리'],
@@ -593,7 +522,7 @@ $('#twList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c
 /* 제출 화면 */
 const today=()=>{const d=new Date();return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
 function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
- if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['내 목소리 측정',vRows().map(r=>r[0]+': '+r[1]+' — '+r[2]).join('\n')],['짝이 붙여 준 형용사',(S.d1_adj||[]).join(', ')||'—'],['내 목소리의 강점',v('d1_strength')],['오늘 배운 한 문장',v('d1_learn')]]}
+ if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['오늘 배운 한 문장',v('d1_learn')]]}
  if(n===2){const r=S.qz||{},ok=Object.values(r).filter(x=>x==1).length,miss=QZ.filter((q,i)=>r[i]===0).map(q=>q[0]).join(', ');return[['발음 맞히기',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고치기 원칙 체크',RULES.filter((x,i)=>S['d2_r'+i]).length+' / '+RULES.length],['내 1분 원고',v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
  return[['사전 과제',PRE.filter((x,i)=>S['d3_p'+i]).length+' / '+PRE.length+' 완료'],['내 1분 30초 원고',v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['달라진 점',v('d3_diff')],['지금 내 목소리의 강점',v('d3_strength')],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
