@@ -427,11 +427,13 @@ function show(r,blob,vid,len,keep){const m=r.querySelector('.media');if(r._url)U
  const a=m.querySelector('audio,video');a.src=url;a.onloadedmetadata=()=>{if(!len&&isFinite(a.duration))m.querySelector('.meta').textContent='길이 '+mmss(a.duration)};
  const file=blob instanceof File?blob:new File([blob],nm,{type:blob.type||'audio/mp4'});const sl=r.dataset.slot;if(sl){RECS[sl]={file,len:len||0};if(keep!==false)dbDo('readwrite',st=>st.put({id:'rec_'+sl,day:'rec',slot:sl,blob:file,vid:!!vid,len:len||0})).catch(()=>{})}
  m.querySelector('.rates').onclick=e=>{if(e.target.dataset.r)a.playbackRate=+e.target.dataset.r;if(e.target.dataset.share)share(`[녹음${sl?' · '+SLOTNAME[sl]:''}] ${(S.name||'').trim()} · ${today()}`,[file],e.target)}}
+const GH='https://koeunyoung82.github.io/work/speech/';const offSite=()=>location.hostname!=='koeunyoung82.github.io';
+const micMsg=(st,base)=>{st.innerHTML=esc(base)+(offSite()?' 지금 연 화면에서는 마이크가 막혀 있어요. <a href="'+GH+'" target="_blank" rel="noopener" style="color:inherit">이 주소</a>를 Safari나 크롬으로 열어 주세요.':' 카카오톡 안에서 열었다면 Safari나 크롬으로 다시 열어 주세요.')};
 async function recToggle(r,btn){const st=r.querySelector('.recst');
  if(REC&&REC.r===r){REC.mr.stop();return}
  if(REC){st.textContent='다른 칸에서 녹음 중이에요. 먼저 멈춰 주세요.';return}
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){st.textContent='이 화면에서는 바로 녹음이 안 돼요. 아래 녹화나 파일 고르기를 써 주세요.';return}
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){st.textContent='마이크를 쓸 수 없어요. 마이크 사용을 허용했는지 확인하고, 안 되면 아래 버튼을 써 주세요.';return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){micMsg(st,'바로 녹음이 안 돼요.');return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){micMsg(st,'마이크를 쓸 수 없어요. 마이크 사용을 허용했는지 확인해 주세요.');return}
  const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
  let mr;try{mr=new MediaRecorder(stream,type?{mimeType:type}:undefined)}catch(e){mr=new MediaRecorder(stream)}
  const chunks=[],t0=Date.now();mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
