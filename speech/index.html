@@ -154,36 +154,16 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
 
 <section class="view band" id="day3"><div class="wrap">
  <h2>3회차 · 내 목소리로 방송하기</h2>
- <p class="lead">원고를 들고 한 시간 연습하고, 녹음한 뒤, 나를 돌아보며 마무리해요.</p>
+ <p class="lead">녹음을 마친 뒤, 3회 동안의 나를 돌아보며 마무리해요.</p>
 
- <div class="step"><span class="no">1교시 · 1시간</span><h3>원고 들고 연습해요</h3>
-  <p class="vnote">※ 아래 원고는 연습을 위해 원주를 배경으로 지어낸 <b>가상의 글</b>이에요. 실제 인물·영화·행사와는 관계없어요.</p>
-  <div class="samps" data-samp="d3_script" data-set="3"></div>
-  <label class="fld" style="margin-top:4px"><span>연습할 1분 30초 원고</span><small>고른 원고가 여기 들어와요. 직접 준비한 원고가 있으면 붙여 넣어도 돼요. 띄어쓰기 빼고 약 400~450자예요.</small><textarea data-f="d3_script" data-meter="90" style="min-height:220px" placeholder="위에서 원고를 골라 주세요."></textarea></label><div class="pbar"><button type="button" class="btn sm" data-copyf="d3_script">복사</button><button type="button" class="btn sm" data-paste="d3_script">붙여넣기</button><button type="button" class="btn sm" data-clear="d3_script">지우기</button></div><div class="ocr"><label class="btn main">사진·캡처에서 글자 가져오기<input type="file" accept="image/*" multiple data-ocr="d3_script" data-day="3"></label><p class="ocrst"></p><p class="why" style="font-size:14px">사진을 고르면 글자를 읽어 위 칸에 넣어 줘요. 고른 사진은 첨부 칸에도 들어가요. 더 정확하게 하려면 아이폰은 칸을 길게 눌러 '텍스트 스캔', 안드로이드는 사진을 구글 렌즈로 열어 '텍스트 복사'한 뒤 붙여 넣어요.</p></div>
-  <div class="meter" data-for="d3_script"></div>
-  <ul class="long" data-long="d3_script"></ul>
-  <p class="tipb" data-tip="d3_script"></p>
-  <button class="btn" data-mark="d3_script">고른 원고 불러와 끊어 읽기·강조 표시</button>
-  <div class="mk" data-mk="d3_script"></div>
-  <p style="font-weight:600;margin:18px 0 6px">시간 재며 세 번 읽기</p><div class="itimer"><b class="iclock">0:00.0</b><button type="button" class="btn igo">시작</button><button type="button" class="btn ireset">처음</button></div>
-  <div class="tries" id="tries"></div>
- </div>
-
- <div class="step"><span class="no">2교시</span><h3>녹음해요</h3>
-  <p class="lead" style="font-size:15px">한 사람씩 강사와 녹음해요. 기다리는 동안 짝에게 읽어 주고, 서로 좋았던 점을 하나씩 말해 줘요.</p>
-  <ul class="check"><li><label><input type="checkbox" data-f="d3_recdone">녹음을 마쳤어요</label></li><li><label><input type="checkbox" data-f="d3_pairfb">짝에게 좋았던 점을 들었어요</label></li></ul>
-  <label class="fld" style="margin-top:12px"><span>짝이 말해 준 좋았던 점</span><input data-f="d3_pairnote" placeholder="예: 숫자를 또박또박 읽어서 잘 들렸어요."></label>
- </div>
-
- <div class="step"><span class="no">3교시 · 마무리</span><h3>나를 돌아보는 셀프 체크</h3>
+ <div class="step"><span class="no">마무리</span><h3>나를 돌아보는 셀프 체크</h3>
   <p class="lead" style="font-size:15px">정답은 없어요. 지금의 나를 솔직하게 골라 보세요. 고를 때마다 아래 <b>최종 피드백</b>이 바뀌어요.</p>
   <div id="sv"></div>
  </div>
 
  <div class="step fbstep"><span class="no">최종 피드백</span><h3>3회차를 마친 나에게</h3><div id="fb"></div></div>
 
- <div class="step"><span class="no">첨부</span><h3>사진·캡처·메모 넣기</h3><p class="lead" style="font-size:15px">표시한 원고, 피드백 캡처를 넣어요. 제출할 때 함께 보내져요.</p><div class="att" data-day="3"><label class="btn">사진·캡처 넣기<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div><label class="fld" style="margin-top:14px"><span>덧붙일 말</span><textarea data-f="d3_note" style="min-height:80px" placeholder="강사에게 전할 말이나 사진 설명을 적어요."></textarea></label></div>
- <div class="step"><span class="no">마무리</span><h3>소감 한 문장</h3><label class="fld"><textarea data-f="d3_learn" style="min-height:80px" placeholder="예: 내 목소리가 생각보다 괜찮다는 걸 알았어요."></textarea></label></div>
+ <div class="step"><span class="no">소감</span><h3>소감 한 문장</h3><label class="fld"><textarea data-f="d3_learn" style="min-height:80px" placeholder="예: 내 목소리가 생각보다 괜찮다는 걸 알았어요."></textarea></label></div>
  <div class="submit"><p>다 적었으면 제출 화면을 열고 카톡으로 강사에게 보내 주세요.</p><button class="btn" data-sub="3">제출 화면 열기</button></div>
 </div></section>
 
@@ -401,7 +381,7 @@ addEventListener('hashchange',()=>{$('#sheet').classList.remove('open');route();
 const STAR=[['어휘','알맞은 낱말 고르기'],['제스처','손과 몸의 움직임'],['목소리','크기·높이·빠르기'],['표정','얼굴에 실리는 마음']];
 $('[data-f="d1_stars"]').innerHTML=STAR.map((s,i)=>`<div class="star"><b>${s[0]}</b><div class="dots" data-i="${i}">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${s[0]} ${n}점">${n}</button>`).join('')}</div></div>`).join('');
 const SL=[['high','높이','낮은 편','높은 편'],['loud','크기','작은 편','큰 편'],['fast','빠르기','느긋한 편','빠른 편'],['ring','울림','가볍고 얇은 편','묵직하게 울리는 편']];
-$('#tries').innerHTML=[1,2,3].map(n=>`<div><input data-f="d3_t${n}" placeholder="${n}차" aria-label="${n}차 시간"><button class="btn" data-put="d3_t${n}">지금 시간 넣기</button></div>`).join('');
+$('#tries')&&($('#tries').innerHTML=[1,2,3].map(n=>`<div><input data-f="d3_t${n}" placeholder="${n}차" aria-label="${n}차 시간"><button class="btn" data-put="d3_t${n}">지금 시간 넣기</button></div>`).join(''));
 
 /* 저장 연결 */
 $$('[data-f]').forEach(el=>{const k=el.dataset.f;
@@ -543,7 +523,7 @@ function reset(){run=false;acc=0;cancelAnimationFrame(raf);laps.length=0;$('#lap
 $('#go').onclick=toggle;$('#reset').onclick=reset;document.addEventListener('click',e=>{if(e.target.closest('.igo'))toggle();else if(e.target.closest('.ireset'))reset()});
 $('#lap').onclick=()=>{if(!now())return;laps.push(now());$('#laps').innerHTML=laps.map((v,i)=>`<li><span>${i+1}번째</span><span>${fmt(v)}</span></li>`).join('')};
 $('#target').value=String(target);$('#target').onchange=e=>{target=+e.target.value;S.target=target;save();draw()};
-$('#tries').onclick=e=>{const k=e.target.dataset.put;if(!k)return;const i=$(`[data-f="${k}"]`);i.value=fmt(now());S[k]=i.value;save()};
+if($('#tries'))$('#tries').onclick=e=>{const k=e.target.dataset.put;if(!k)return;const i=$(`[data-f="${k}"]`);i.value=fmt(now());S[k]=i.value;save()};
 function mini(){}
 draw();
 
@@ -617,7 +597,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'. '+(d.getMonth()+1)
 function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
  if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['인터뷰 답',S.d1_qs.map(id=>{const q=QB.find(x=>x[0]===id);return q&&(S.d1_qa[id]||'').trim()?q[1]+' '+S.d1_qa[id].trim():''}).filter(Boolean).join('\n')||'—'],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['오늘 배운 한 문장',v('d1_learn')]]}
  if(n===2){const r=S.qz2||{},ok=QZ.filter((q,i)=>r[i]===q[2]).length,miss=QZ.filter((q,i)=>r[i]!=null&&r[i]!==q[2]).map(q=>q[0]).join(', ');return[['아는 말도 다시 한번',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고른 원고',pickName('d2_script')],[mkText('d2_script')!=='—'?'연습한 원고 (/ 끊어 읽기 · 「」 강조)':'연습한 원고',mkText('d2_script')!=='—'?mkText('d2_script'):v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
- return[['고른 원고',pickName('d3_script')],[mkText('d3_script')!=='—'?'연습한 원고 (/ 끊어 읽기 · 「」 강조)':'연습한 원고',mkText('d3_script')!=='—'?mkText('d3_script'):v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['녹음',S.d3_recdone?'마쳤어요':'—'],['짝이 말해 준 좋은 점',v('d3_pairnote')],['셀프 체크',SVI.map(q=>q[1]+' '+(sv().a[q[0]]!=null?LV[sv().a[q[0]]]:'-')).join(' · ')],['최종 피드백',fbText()],['소감 한 문장',v('d3_learn')]]}
+ return[['셀프 체크',SVI.map(q=>q[1]+' '+(sv().a[q[0]]!=null?LV[sv().a[q[0]]]:'-')).join(' · ')],['최종 피드백',fbText()],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
 function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';const pics=(PICS[n]||[]);pics.forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});const note=(S['d'+n+'_note']||'').trim();$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${note?`<dt>덧붙일 말</dt><dd>${esc(note)}</dd>`:''}${pics.length?`<dt>첨부 사진 ${pics.length}장</dt><dd><div class="pics">${pics.map(p=>`<img src="${p.url}" alt="">`).join('')}</div></dd>`:''}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 글이 말이 되는 순간</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
 let sheetFile=null,prepN=0;
