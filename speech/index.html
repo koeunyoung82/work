@@ -84,18 +84,16 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
  <p class="lead">옆 사람을 알아 가고, 스피치의 네 가지 힘을 배우고, 내 목소리의 강점을 찾아요.</p>
 
  <div class="step"><span class="no">활동 1 · 10분</span><h3>짝 인터뷰</h3>
-  <p class="lead" style="font-size:15px">5분씩 서로 묻고 짧게 적어요. 다 적으면 아래 버튼으로 소개 원고를 만들어요.</p>
+  <p class="lead" style="font-size:15px">묻고 싶은 질문을 골라요. 고른 질문마다 답 칸이 생기고, 적는 대로 아래 소개 원고가 자동으로 만들어져요.</p>
   <label class="fld"><span>짝의 이름</span><input data-f="d1_pn" placeholder="예: 김봄"></label>
-  <label class="fld"><span>이름에 담긴 뜻이나 사연</span><input data-f="d1_q1" placeholder="예: 봄처럼 따뜻하게 살라는 뜻"></label>
-  <label class="fld"><span>요즘 푹 빠져 있는 것</span><input data-f="d1_q2" placeholder="예: 새벽 등산"></label>
-  <label class="fld"><span>원주에서 가장 좋아하는 곳</span><input data-f="d1_q3" placeholder="예: 반곡역"></label>
+  <div class="fld"><span style="font-weight:600;display:block;margin-bottom:6px">질문 고르기 <small style="display:inline;color:var(--sub);font-weight:400">· 3~4개를 추천해요</small></span><div class="chips" id="qPick"></div></div>
+  <div id="qAns"></div>
   <label class="fld"><span>짝을 꾸며 주는 한마디</span><small>이름 앞에 붙일 말이에요.</small><input data-f="d1_q4" placeholder="예: 봄을 닮은 웃음의"></label>
-  <button class="btn main" id="mkIntro">소개 원고 만들기</button>
  </div>
 
  <div class="step"><span class="no">활동 2 · 1분 발표</span><h3>짝 소개 원고</h3>
-  <label class="fld"><span>내 말투로 고쳐요</span><small>이름은 처음과 끝에 두 번 불러요. 이름 앞에서 한 박자 쉬어요.</small><textarea data-f="d1_intro" data-meter="60" style="min-height:180px"></textarea></label>
-  <div class="pbar"><button type="button" class="btn sm" data-copyf="d1_intro">복사</button><button type="button" class="btn sm" data-paste="d1_intro">붙여넣기</button><button type="button" class="btn sm" data-clear="d1_intro">지우기</button></div><div class="meter" data-for="d1_intro"></div><div class="itimer"><b class="iclock">0:00.0</b><button type="button" class="btn igo">시작</button><button type="button" class="btn ireset">처음</button></div>
+  <label class="fld"><span>내 말투로 고쳐요</span><small>인터뷰 답을 적으면 자동으로 채워져요. 이름은 처음과 끝에 두 번 불러요. 이름 앞에서 한 박자 쉬어요.</small><textarea data-f="d1_intro" data-meter="60" style="min-height:180px"></textarea></label>
+  <div class="pbar"><button type="button" class="btn sm" data-copyf="d1_intro">복사</button><button type="button" class="btn sm" data-paste="d1_intro">붙여넣기</button><button type="button" class="btn sm" data-clear="d1_intro">지우기</button></div><p class="why" id="introState" style="font-size:14px;margin:-4px 0 10px"></p><div class="meter" data-for="d1_intro"></div><div class="itimer"><b class="iclock">0:00.0</b><button type="button" class="btn igo">시작</button><button type="button" class="btn ireset">처음</button></div>
  </div>
 
  <div class="step"><span class="no">활동 3</span><h3>스피치의 네 가지 힘, 어제목표</h3>
@@ -402,13 +400,36 @@ function meter(el){const k=el.dataset.f,goal=+el.dataset.meter,n=el.value.replac
 $$('[data-meter]').forEach(meter);
 
 /* 소개 원고 */
-$('#mkIntro').onclick=e=>{const v=k=>(S[k]||'').trim();const n=v('d1_pn')||'제 짝';const nm=v('d1_pn')?n+' 님':n;const out=[`여러분, 제 짝을 소개합니다. ${jo(nm,'입니다.','입니다.')}`];
- if(v('d1_q1'))out.push(`${nm}의 이름에는 '${v('d1_q1')}'${hasB(v('d1_q1'))?'이라는':'라는'} 이야기가 담겨 있어요.`);
- if(v('d1_q2'))out.push(`요즘은 ${v('d1_q2')}에 푹 빠져 계세요.`);
- if(v('d1_q3'))out.push(`원주에서 가장 좋아하는 곳은 ${jo(v('d1_q3'),'이라고','라고')} 하네요.`);
- out.push(`${v('d1_q4')?v('d1_q4')+' ':''}${nm}입니다. 따뜻한 박수로 맞아 주세요!`);
- const t=$('[data-f="d1_intro"]');if(t.value.trim()&&!confirm2(e.target))return;t.value=out.join('\n');S.d1_intro=t.value;save();meter(t);t.focus()};
-let armed=null;function confirm2(b){if(armed===b){armed=null;return true}armed=b;toast(b,'한 번 더 누르면 새로 만들어요');setTimeout(()=>{if(armed===b)armed=null},2500);return false}
+const QB=[
+ ['name','이름에 담긴 뜻이나 사연은?','봄처럼 따뜻하게 살라는 뜻',(n,a)=>`${n}의 이름에는 '${a}'${hasB(a)?'이라는':'라는'} 이야기가 담겨 있어요.`],
+ ['now','요즘 푹 빠져 있는 것은?','새벽 등산',(n,a)=>`요즘은 ${a}에 푹 빠져 계세요.`],
+ ['place','원주에서 가장 좋아하는 곳은?','반곡역',(n,a)=>`원주에서 가장 좋아하는 곳은 ${jo(a,'이라고','라고')} 하네요.`],
+ ['food','가장 좋아하는 음식은?','막국수',(n,a)=>`가장 좋아하는 음식은 ${jo(a,'이래요','래요')}.`],
+ ['rest','쉬는 날 주로 하는 일은?','동네 산책',(n,a)=>`쉬는 날에는 주로 ${jo(a,'을','를')} 하신대요.`],
+ ['work','하는 일이나 하고 있는 공부는?','어린이집 교사',(n,a)=>`지금 하시는 일은 ${jo(a,'이에요','예요')}.`],
+ ['dream','언젠가 꼭 해 보고 싶은 일은?','제주에서 한 달 살기',(n,a)=>`언젠가 꼭 해 보고 싶은 일은 ${jo(a,'이래요','래요')}.`],
+ ['happy','요즘 가장 행복했던 순간은?','손녀가 처음 걸었던 날',(n,a)=>`요즘 가장 행복했던 순간은 ${jo(a,'이었대요','였대요')}.`],
+ ['season','가장 좋아하는 계절은?','가을',(n,a)=>`가장 좋아하는 계절은 ${jo(a,'이래요','래요')}.`],
+ ['strength','스스로 꼽는 나의 장점은?','잘 웃는 것',(n,a)=>`스스로 꼽은 장점은 ${jo(a,'이에요','예요')}.`],
+ ['why','이 수업을 신청한 이유는?','발표할 때 덜 떨고 싶어서',(n,a)=>`이 수업을 신청한 이유를 물었더니 “${a}”라고 하셨어요.`],
+ ['word','좋아하는 말이나 좌우명은?','천천히 가도 괜찮다',(n,a)=>`“${a}”${hasB(a)?'이라는':'라는'} 말을 가장 좋아하신대요.`]];
+if(!S.d1_qs){S.d1_qs=['name','now','place'];S.d1_qa=S.d1_qa||{};if(S.d1_q1)S.d1_qa.name=S.d1_q1;if(S.d1_q2)S.d1_qa.now=S.d1_q2;if(S.d1_q3)S.d1_qa.place=S.d1_q3;save()}
+S.d1_qa=S.d1_qa||{};
+function buildIntro(){const v=k=>(S[k]||'').trim();const n=v('d1_pn')||'제 짝',nm=v('d1_pn')?n+' 님':n;const out=['여러분, 제 짝을 소개합니다. '+nm+'입니다.'];
+ S.d1_qs.forEach(id=>{const q=QB.find(x=>x[0]===id),a=(S.d1_qa[id]||'').trim();if(q&&a)out.push(q[3](nm,a))});
+ out.push((v('d1_q4')?v('d1_q4')+' ':'')+nm+'입니다. 따뜻한 박수로 맞아 주세요!');return out.join('\n')}
+function syncIntro(){const t=$('[data-f="d1_intro"]'),st=$('#introState');
+ if(!S.d1_intro_edited){t.value=buildIntro();S.d1_intro=t.value;save();meter(t);st.innerHTML='인터뷰 답을 적는 대로 자동으로 만들어져요.'}
+ else st.innerHTML='직접 고친 원고라 자동으로 바뀌지 않아요. <button type="button" class="btn sm" id="reIntro" style="margin-left:6px">답으로 다시 만들기</button>'}
+function paintQ(){$('#qPick').innerHTML=QB.map(q=>`<button type="button" class="chip${S.d1_qs.includes(q[0])?' on':''}" data-q="${q[0]}">${q[1]}</button>`).join('');
+ $('#qAns').innerHTML=S.d1_qs.map(id=>{const q=QB.find(x=>x[0]===id);return q?`<label class="fld"><span>${q[1]}</span><input data-qa="${id}" placeholder="예: ${q[2]}" value="${esc(S.d1_qa[id]||'')}"></label>`:''}).join('')}
+$('#qPick').onclick=e=>{const c=e.target.closest('[data-q]');if(!c)return;const id=c.dataset.q,i=S.d1_qs.indexOf(id);i<0?S.d1_qs.push(id):S.d1_qs.splice(i,1);save();paintQ();syncIntro()};
+$('#qAns').addEventListener('input',e=>{const id=e.target.dataset.qa;if(!id)return;S.d1_qa[id]=e.target.value;save();syncIntro()});
+['d1_pn','d1_q4'].forEach(k=>$(`[data-f="${k}"]`).addEventListener('input',syncIntro));
+$('[data-f="d1_intro"]').addEventListener('input',e=>{if(!e.isTrusted)return;if(!S.d1_intro_edited){S.d1_intro_edited=true;save();syncIntro()}});
+$('#introState').onclick=e=>{if(e.target.id==='reIntro'){S.d1_intro_edited=false;save();syncIntro()}};
+if(S.d1_intro_edited===undefined)S.d1_intro_edited=!!(S.d1_intro&&S.d1_intro.trim()&&S.d1_intro.trim()!==buildIntro());
+paintQ();syncIntro();
 
 /* 끊어 읽기 위젯 */
 const MK=['','/','//','‿'];
@@ -486,7 +507,7 @@ $('#twList').innerHTML=TW.map((t,i)=>`<div class="twc" data-i="${i}"><p class="t
 /* 제출 화면 */
 const today=()=>{const d=new Date();return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
 function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
- if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['오늘 배운 한 문장',v('d1_learn')]]}
+ if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['인터뷰 답',S.d1_qs.map(id=>{const q=QB.find(x=>x[0]===id);return q&&(S.d1_qa[id]||'').trim()?q[1]+' '+S.d1_qa[id].trim():''}).filter(Boolean).join('\n')||'—'],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['오늘 배운 한 문장',v('d1_learn')]]}
  if(n===2){const r=S.qz||{},ok=Object.values(r).filter(x=>x==1).length,miss=QZ.filter((q,i)=>r[i]===0).map(q=>q[0]).join(', ');return[['발음 맞히기',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고치기 원칙 체크',RULES.filter((x,i)=>S['d2_r'+i]).length+' / '+RULES.length],['내 1분 원고',v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
  return[['사전 과제',PRE.filter((x,i)=>S['d3_p'+i]).length+' / '+PRE.length+' 완료'],['내 1분 30초 원고',v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['달라진 점',v('d3_diff')],['지금 내 목소리의 강점',v('d3_strength')],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
