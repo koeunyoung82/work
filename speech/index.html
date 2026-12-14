@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내 목소리 연습장</title>
-<meta name="claude:search" content="미디어 스피치 수강생용 회차별 워크지입니다. 짝 인터뷰로 소개 원고를 만들고, 1분 원고를 고치고, 끊어 읽기를 표시하고, 휴대폰으로 녹음하거나 녹화한 목소리를 비포·애프터로 들어 봅니다. 잰말놀이로 입을 풀 수 있습니다. 회차마다 제출 화면과 녹음을 강사에게 보내며, 스톱워치와 발음 노트가 함께 들어 있습니다.">
+<meta name="claude:search" content="미디어 스피치 수강생용 회차별 워크지입니다. 짝 인터뷰로 소개 원고를 만들고, 1분 원고를 고치고, 끊어 읽기를 표시하며, 잰말놀이로 입을 풉니다. 회차마다 적은 내용과 사진을 PDF로 만들어 강사에게 보내고, 스톱워치와 발음 노트가 함께 들어 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -104,8 +104,6 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
   <label class="fld" style="margin-top:16px"><span>3회차가 끝나면 나는</span><input data-f="d1_goal" placeholder="예: 떨지 않고 1분 동안 또박또박 말하는 사람"></label>
  </div>
 
- <div class="step"><span class="no">녹음</span><h3>비포 녹음</h3><p class="lead" style="font-size:15px">'바로 녹음'을 누르고 짝 소개를 읽어요. 처음 한 번은 마이크를 허용해 주세요. 녹음은 '휴대폰에 저장'으로 꼭 남겨 두세요. 3회차에 다시 들어요.</p><div class="rec" data-slot="b1"></div></div>
-
  <div class="step"><span class="no">첨부</span><h3>사진·캡처·메모 넣기</h3><p class="lead" style="font-size:15px">인터뷰 메모, 판서, 활동지 사진을 넣어요. 제출할 때 함께 보내져요.</p><div class="att" data-day="1"><label class="btn">사진·캡처 넣기<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div><label class="fld" style="margin-top:14px"><span>덧붙일 말</span><textarea data-f="d1_note" style="min-height:80px" placeholder="강사에게 전할 말이나 사진 설명을 적어요."></textarea></label></div>
  <div class="step"><span class="no">마무리</span><h3>오늘 배운 한 문장</h3><label class="fld"><textarea data-f="d1_learn" placeholder="예: 떨림은 고장이 아니라 내 몸이 애쓰는 신호다." style="min-height:80px"></textarea></label></div>
  <div class="submit"><p>다 적었으면 제출 화면을 열고 카톡으로 강사에게 보내 주세요.</p><button class="btn" data-sub="1">제출 화면 열기</button></div>
@@ -137,15 +135,14 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
   <div class="mk" data-mk="d2_script"></div><div class="itimer"><b class="iclock">0:00.0</b><button type="button" class="btn igo">시작</button><button type="button" class="btn ireset">처음</button></div>
  </div>
 
- <div class="step"><span class="no">녹음</span><h3>리허설 녹음</h3><div class="rec" data-slot="r2"></div></div>
- <div class="step"><span class="no">첨부</span><h3>사진·캡처·메모 넣기</h3><p class="lead" style="font-size:15px">원문 사진, 고친 원고 캡처를 넣어요. 제출할 때 함께 보내져요.</p><div class="att" data-day="2"><label class="btn">사진·캡처 넣기<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div><label class="fld" style="margin-top:14px"><span>덧붙일 말</span><textarea data-f="d2_note" style="min-height:80px" placeholder="강사에게 전할 말이나 사진 설명을 적어요."></textarea></label></div>
+  <div class="step"><span class="no">첨부</span><h3>사진·캡처·메모 넣기</h3><p class="lead" style="font-size:15px">원문 사진, 고친 원고 캡처를 넣어요. 제출할 때 함께 보내져요.</p><div class="att" data-day="2"><label class="btn">사진·캡처 넣기<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div><label class="fld" style="margin-top:14px"><span>덧붙일 말</span><textarea data-f="d2_note" style="min-height:80px" placeholder="강사에게 전할 말이나 사진 설명을 적어요."></textarea></label></div>
  <div class="step"><span class="no">마무리</span><h3>오늘 배운 한 문장</h3><label class="fld"><textarea data-f="d2_learn" style="min-height:80px" placeholder="예: 닭이는 [달기], 닭도는 [닥또]."></textarea></label></div>
  <div class="submit"><p>다 적었으면 제출 화면을 열고 카톡으로 강사에게 보내 주세요.</p><button class="btn" data-sub="2">제출 화면 열기</button></div>
 </div></section>
 
 <section class="view band" id="day3"><div class="wrap">
  <h2>3회차 · 내 목소리로 방송하기</h2>
- <p class="lead">미리 만든 1분 30초 원고로 연습하고, 녹음하고, 첫날의 나와 비교해요.</p>
+ <p class="lead">미리 만든 1분 30초 원고로 연습하고, 첫날의 나와 비교해요.</p>
 
  <div class="step"><span class="no">사전 과제</span><h3>3회차 전에 보내요</h3>
   <ul class="check" id="d3_pre"></ul>
@@ -162,11 +159,8 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
   <div class="tries" id="tries"></div>
  </div>
 
- <div class="step"><span class="no">2~3교시</span><h3>비포와 애프터</h3>
-  <p class="lead" style="font-size:15px">1회차 녹음을 다시 올리고, 오늘 녹음과 이어 들어요.</p>
-  <p style="font-weight:600;margin:0">비포 (1회차 짝 소개)</p><div class="rec" data-slot="b3"></div>
-  <p style="font-weight:600;margin:14px 0 0">애프터 (오늘 녹음)</p><div class="rec" data-slot="a3"></div>
-  <label class="fld" style="margin-top:16px"><span>달라진 점</span><textarea data-f="d3_diff" style="min-height:90px" placeholder="예: 끝이 흐리지 않고, 숫자 앞에서 쉬게 됐어요."></textarea></label>
+ <div class="step"><span class="no">2~3교시</span><h3>첫날과 비교해요</h3>
+  <label class="fld"><span>달라진 점</span><textarea data-f="d3_diff" style="min-height:90px" placeholder="예: 끝이 흐리지 않고, 숫자 앞에서 쉬게 됐어요."></textarea></label>
   <label class="fld"><span>지금 내 목소리의 강점</span><input data-f="d3_strength"></label>
  </div>
  <div class="step"><span class="no">첨부</span><h3>사진·캡처·메모 넣기</h3><p class="lead" style="font-size:15px">받은 비평문, 피드백 캡처를 넣어요. 제출할 때 함께 보내져요.</p><div class="att" data-day="3"><label class="btn">사진·캡처 넣기<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div><label class="fld" style="margin-top:14px"><span>덧붙일 말</span><textarea data-f="d3_note" style="min-height:80px" placeholder="강사에게 전할 말이나 사진 설명을 적어요."></textarea></label></div>
@@ -324,7 +318,7 @@ body.hide .p:not(.show)::after{content:"눌러 보기";position:absolute;inset:0
 <footer class="band" style="border-top:1px solid var(--line);color:var(--sub);font-size:15px"><div class="wrap">원주영상미디어센터 미디어 스피치 · 강사 고은영<br>적은 내용은 이 휴대폰에만 저장돼요. 같은 휴대폰, 같은 앱으로 열어야 이어서 쓸 수 있어요.</div></footer>
 
 <div class="sheet" id="manual" role="dialog" aria-label="직접 복사"><div class="paper"><h4 style="margin:0 0 8px;font:800 18px 'Gothic A1',sans-serif">아래 글을 복사해요</h4><p style="margin:0 0 8px;color:#5d5a55">칸을 길게 눌러 '전체 선택' → '복사'를 누르고 카톡에 붙여 넣어요.</p><textarea id="manualTxt" readonly style="width:100%;min-height:240px;font-size:16px;border:1px solid #ccc;border-radius:10px;padding:10px;color:#18181b;background:#fff"></textarea></div><div class="acts"><button class="btn" id="xManual">닫기</button></div></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><div class="acts"><button class="btn main" id="shSheet">PDF로 카톡 보내기</button><button class="btn" id="recSheet">녹음 보내기</button><button class="btn" id="pdfSheet">PDF 저장</button><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div><p class="hint">'PDF로 카톡 보내기'를 누르고 카카오톡 → 강사 채팅방을 골라요. 녹음은 '녹음 보내기'로 따로 보내요. 적은 글은 자동으로 복사되니 필요하면 대화창에 붙여 넣어요. 첨부 사진도 PDF 뒤쪽에 함께 들어가요. 공유 창이 안 뜨면 'PDF 저장' 후 카톡에서 파일로 보내요.</p></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><div class="acts"><button class="btn main" id="shSheet">PDF로 카톡 보내기</button><button class="btn" id="pdfSheet">PDF 저장</button><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div><p class="hint">'PDF로 카톡 보내기'를 누르고 카카오톡 → 강사 채팅방을 골라요. 적은 글은 자동으로 복사되니 필요하면 대화창에 붙여 넣어요. 첨부 사진도 PDF 뒤쪽에 함께 들어가요. 공유 창이 안 뜨면 'PDF 저장' 후 카톡에서 파일로 보내요.</p></div>
 
 <script>
 {
@@ -362,7 +356,7 @@ function paintPics(day){const box=$(`.att[data-day="${day}"] .thumbs`);if(!box)r
 $$('.att').forEach(a=>{const day=a.dataset.day;PICS[day]=[];
  a.querySelector('input').onchange=async e=>{for(const f of [...e.target.files]){const blob=await shrink(f);const rec={id:day+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),day,blob};PICS[day].push(rec);dbDo('readwrite',st=>st.put({id:rec.id,day,blob})).catch(()=>{})}e.target.value='';paintPics(day)};
  a.querySelector('.thumbs').onclick=e=>{const id=e.target.dataset.del;if(!id)return;PICS[day]=PICS[day].filter(p=>{if(p.id===id&&p.url)URL.revokeObjectURL(p.url);return p.id!==id});dbDo('readwrite',st=>st.delete(id)).catch(()=>{});paintPics(day)}});
-dbDo('readonly',st=>st.getAll()).then(rows=>{(rows||[]).sort((x,y)=>x.id<y.id?-1:1).forEach(r=>{if(String(r.id).startsWith('rec_')){const el=document.querySelector(`.rec[data-slot="${r.slot}"]`);if(el&&r.blob)show(el,r.blob,r.vid,r.len,false);return}(PICS[r.day]=PICS[r.day]||[]).push({id:r.id,day:r.day,blob:r.blob})});Object.keys(PICS).forEach(paintPics)}).catch(()=>{});
+dbDo('readonly',st=>st.getAll()).then(rows=>{(rows||[]).sort((x,y)=>x.id<y.id?-1:1).forEach(r=>{if(String(r.id).startsWith('rec_'))return;(PICS[r.day]=PICS[r.day]||[]).push({id:r.id,day:r.day,blob:r.blob})});Object.keys(PICS).forEach(paintPics)}).catch(()=>{});
 /* 사진 속 글자 읽기 */
 let tessP=null,ocrW=null,ocrBusy=false;
 const loadTess=()=>tessP||(tessP=new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';t.onload=()=>res(window.Tesseract);t.onerror=()=>{tessP=null;rej(new Error('load'))};document.head.appendChild(t)}));
@@ -390,7 +384,7 @@ $('[data-f="d1_stars"]').innerHTML=STAR.map((s,i)=>`<div class="star"><b>${s[0]}
 const SL=[['high','높이','낮은 편','높은 편'],['loud','크기','작은 편','큰 편'],['fast','빠르기','느긋한 편','빠른 편'],['ring','울림','가볍고 얇은 편','묵직하게 울리는 편']];
 const RULES=['한 문장에 한 가지 생각만 (40자 안쪽)','어려운 한자어는 쉬운 말로','숫자는 둥글게 (1만 2천여 명)','영어 표현은 우리말로','첫 문장에 가장 중요한 말','끝말은 내 입말로 (~습니다, ~해요)'];
 $('#d2_rules').innerHTML=RULES.map((r,i)=>`<li><label><input type="checkbox" data-f="d2_r${i}">${r}</label></li>`).join('');
-const PRE=['받은 비평문을 읽고 핵심 한 가지를 골랐어요','1분 30초 원고(약 400~450자)를 썼어요','원고를 강사에게 카톡으로 보냈어요','원고를 읽어 녹음했어요','녹음 파일을 강사에게 보냈어요','강사 피드백을 받아 원고를 고쳤어요'];
+const PRE=['받은 비평문을 읽고 핵심 한 가지를 골랐어요','1분 30초 원고(약 400~450자)를 썼어요','원고를 강사에게 카톡으로 보냈어요','강사 피드백을 받아 원고를 고쳤어요'];
 $('#d3_pre').innerHTML=PRE.map((r,i)=>`<li><label><input type="checkbox" data-f="d3_p${i}">${r}</label></li>`).join('');
 $('#tries').innerHTML=[1,2,3].map(n=>`<div><input data-f="d3_t${n}" placeholder="${n}차" aria-label="${n}차 시간"><button class="btn" data-put="d3_t${n}">지금 시간 넣기</button></div>`).join('');
 
@@ -415,43 +409,6 @@ $('#mkIntro').onclick=e=>{const v=k=>(S[k]||'').trim();const n=v('d1_pn')||'제 
  out.push(`${v('d1_q4')?v('d1_q4')+' ':''}${nm}입니다. 따뜻한 박수로 맞아 주세요!`);
  const t=$('[data-f="d1_intro"]');if(t.value.trim()&&!confirm2(e.target))return;t.value=out.join('\n');S.d1_intro=t.value;save();meter(t);t.focus()};
 let armed=null;function confirm2(b){if(armed===b){armed=null;return true}armed=b;toast(b,'한 번 더 누르면 새로 만들어요');setTimeout(()=>{if(armed===b)armed=null},2500);return false}
-
-/* 녹음·녹화 */
-let REC=null;
-const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())};
-const RECS={};const SLOTDAY={b1:1,r2:2,b3:3,a3:3},SLOTNAME={b1:'1회차 비포',r2:'2회차 리허설',b3:'3회차 비포',a3:'3회차 애프터'};
-function show(r,blob,vid,len,keep){const m=r.querySelector('.media');if(r._url)URL.revokeObjectURL(r._url);const url=r._url=URL.createObjectURL(blob);
- const t=blob.type||'',ext=/wav/.test(t)?'wav':/mp4|m4a|aac/.test(t)?(vid?'mp4':'m4a'):/webm/.test(t)?'webm':/quicktime/.test(t)?'mov':(vid?'mp4':'m4a');
- const nm=((S.name||'').trim()||'내목소리')+'_'+stamp()+'.'+ext;
- m.innerHTML=`<${vid?'video playsinline':'audio'} controls preload="metadata"></${vid?'video':'audio'}><div class="meta">${len?'길이 '+mmss(len):'녹음을 불러왔어요'}</div><div class="rates">${[0.8,1,1.2].map(x=>`<button class="btn" type="button" data-r="${x}">${x}배</button>`).join('')}<a class="btn" href="${url}" download="${esc(nm)}" style="text-decoration:none;display:inline-flex;align-items:center">휴대폰에 저장</a><button class="btn kakao" type="button" data-share="1">강사에게 보내기</button></div><p class="why" style="margin:6px 0 0;font-size:14px">‘강사에게 보내기’ → 카카오톡 → 강사 채팅방을 골라요. 녹음 파일만 가요. 이름과 날짜는 복사돼 있으니 필요하면 대화창에 붙여 넣어요. 녹음은 이 휴대폰에도 보관돼요.</p>`;
- const a=m.querySelector('audio,video');a.src=url;a.onloadedmetadata=()=>{if(!len&&isFinite(a.duration))m.querySelector('.meta').textContent='길이 '+mmss(a.duration)};
- const file=blob instanceof File?blob:new File([blob],nm,{type:blob.type||'audio/mp4'});const sl=r.dataset.slot;if(sl){RECS[sl]={file,len:len||0};if(keep!==false)dbDo('readwrite',st=>st.put({id:'rec_'+sl,day:'rec',slot:sl,blob:file,vid:!!vid,len:len||0})).catch(()=>{})}
- m.querySelector('.rates').onclick=e=>{if(e.target.dataset.r)a.playbackRate=+e.target.dataset.r;if(e.target.dataset.share)share(`[녹음${sl?' · '+SLOTNAME[sl]:''}] ${(S.name||'').trim()} · ${today()}`,[file],e.target)}}
-async function toWav(blob){const AC=window.AudioContext||window.webkitAudioContext,OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC||!OAC)return blob;const ac=new AC();
- try{const ab=await blob.arrayBuffer();const buf=await new Promise((res,rej)=>{const p=ac.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)});
-  const sr=22050,len=Math.max(1,Math.ceil(buf.duration*sr)),off=new OAC(1,len,sr),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);
-  const out=await new Promise((res,rej)=>{off.oncomplete=e=>res(e.renderedBuffer);const p=off.startRendering();if(p&&p.then)p.then(res,rej)});
-  const d=out.getChannelData(0),n=d.length,v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
-  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
-  for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
-  return new Blob([v],{type:'audio/wav'})}catch(e){return blob}finally{try{ac.close()}catch(e){}}}
-const GH='https://koeunyoung82.github.io/work/speech/';const offSite=()=>location.hostname!=='koeunyoung82.github.io';
-const micMsg=(st,base)=>{st.innerHTML=esc(base)+(offSite()?' 지금 연 화면에서는 마이크가 막혀 있어요. <a href="'+GH+'" target="_blank" rel="noopener" style="color:inherit">이 주소</a>를 Safari나 크롬으로 열어 주세요.':' 카카오톡 안에서 열었다면 Safari나 크롬으로 다시 열어 주세요.')};
-async function recToggle(r,btn){const st=r.querySelector('.recst');
- if(REC&&REC.r===r){REC.mr.stop();return}
- if(REC){st.textContent='다른 칸에서 녹음 중이에요. 먼저 멈춰 주세요.';return}
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){micMsg(st,'바로 녹음이 안 돼요.');return}
- let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){micMsg(st,'마이크를 쓸 수 없어요. 마이크 사용을 허용했는지 확인해 주세요.');return}
- const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
- let mr;try{mr=new MediaRecorder(stream,type?{mimeType:type}:undefined)}catch(e){mr=new MediaRecorder(stream)}
- const chunks=[],t0=Date.now();mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
- const tick=setInterval(()=>{st.textContent='● 녹음 중 '+fmt(Date.now()-t0)},200);
- mr.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(x=>x.stop());REC=null;btn.textContent='바로 녹음';btn.classList.remove('rec-on');
-  const len=(Date.now()-t0)/1000;st.textContent='녹음 파일을 만드는 중…';toWav(new Blob(chunks,{type:mr.mimeType||type||'audio/mp4'})).then(w=>{st.textContent='녹음 끝! 들어 보고 강사에게 보내요.';show(r,w,false,len)})};
- REC={r,mr};mr.start(250);btn.textContent='■ 멈추기';btn.classList.add('rec-on');st.textContent='● 녹음 중 0:00.0'}
-$$('.rec').forEach(r=>{r.innerHTML=`<div class="recb"><button type="button" class="btn main recgo">바로 녹음</button></div><p class="recst" style="margin:8px 0 0;font-weight:600;color:var(--red);min-height:1.6em"></p><div class="recb" style="margin-top:2px"><label class="btn">얼굴과 함께 녹화<input type="file" accept="video/*" capture="user"></label><label class="btn">파일 고르기<input type="file" accept="audio/*,video/*"></label></div><div class="media"></div>`;
- r.querySelector('.recgo').onclick=e=>recToggle(r,e.currentTarget);
- r.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;show(r,f,/^video/.test(f.type)||/\.(mov|mp4)$/i.test(f.name),0);inp.value=''})});
 
 /* 끊어 읽기 위젯 */
 const MK=['','/','//','‿'];
@@ -533,8 +490,7 @@ function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
  if(n===2){const r=S.qz||{},ok=Object.values(r).filter(x=>x==1).length,miss=QZ.filter((q,i)=>r[i]===0).map(q=>q[0]).join(', ');return[['발음 맞히기',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고치기 원칙 체크',RULES.filter((x,i)=>S['d2_r'+i]).length+' / '+RULES.length],['내 1분 원고',v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
  return[['사전 과제',PRE.filter((x,i)=>S['d3_p'+i]).length+' / '+PRE.length+' 완료'],['내 1분 30초 원고',v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['달라진 점',v('d3_diff')],['지금 내 목소리의 강점',v('d3_strength')],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
-const recList=n=>Object.keys(RECS).filter(k=>SLOTDAY[k]===n).map(k=>({sl:k,file:RECS[k].file,len:RECS[k].len}));
-function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';const pics=(PICS[n]||[]);pics.forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});const note=(S['d'+n+'_note']||'').trim();$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${note?`<dt>덧붙일 말</dt><dd>${esc(note)}</dd>`:''}${recList(n).length?`<dt>녹음</dt><dd>${recList(n).map(x=>SLOTNAME[x.sl]+(x.len?' ('+mmss(x.len)+')':'')).join(', ')} · ‘녹음 보내기’로 따로 보내요</dd>`:''}${pics.length?`<dt>첨부 사진 ${pics.length}장</dt><dd><div class="pics">${pics.map(p=>`<img src="${p.url}" alt="">`).join('')}</div></dd>`:''}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 내 목소리 연습장</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
+function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';const pics=(PICS[n]||[]);pics.forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});const note=(S['d'+n+'_note']||'').trim();$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${note?`<dt>덧붙일 말</dt><dd>${esc(note)}</dd>`:''}${pics.length?`<dt>첨부 사진 ${pics.length}장</dt><dd><div class="pics">${pics.map(p=>`<img src="${p.url}" alt="">`).join('')}</div></dd>`:''}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 내 목소리 연습장</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
 let sheetFile=null,prepN=0;
 let pdfFile=null,jsp=null;
 const loadPDF=()=>jsp||(jsp=new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';t.onload=()=>res(window.jspdf.jsPDF);t.onerror=()=>{jsp=null;rej()};document.head.appendChild(t)}));
@@ -555,7 +511,6 @@ const sheetText=()=>`[${curSub}회차 워크지] ${(S.name||'').trim()} · ${tod
 const noteTxt=()=>((S['d'+curSub+'_note']||'').trim()?`\n\n■ 덧붙일 말\n${S['d'+curSub+'_note'].trim()}`:'');
 $('#shSheet').onclick=e=>{if(pdfFile){share(sheetText()+noteTxt(),[pdfFile],e.target);return}
  const pics=(PICS[curSub]||[]).map((p,i)=>new File([p.blob],curSub+'회차_첨부'+(i+1)+'.jpg',{type:p.blob.type||'image/jpeg'}));const files=[...(sheetFile?[sheetFile]:[]),...pics];share(sheetText()+noteTxt(),files.length?files:null,e.target)};
-$('#recSheet').onclick=e=>{const l=recList(curSub);if(!l.length){toast(e.target,'이 회차 녹음이 없어요');return}share(`[${curSub}회차 녹음] ${(S.name||'').trim()} · ${today()}`,l.map(x=>x.file),e.target)};
 $('#pdfSheet').onclick=e=>{if(pdfFile)saveFile(pdfFile,e.target);else if(sheetFile)saveFile(sheetFile,e.target);else toast(e.target,'화면을 캡처해 주세요')};
 $$('[data-sub]').forEach(b=>b.onclick=()=>openSheet(+b.dataset.sub));
 $('#xSheet').onclick=()=>{$('#sheet').classList.remove('open');mini()};
