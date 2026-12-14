@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ON AIR 노트</title>
+<title>글이 말이 되는 순간</title>
 <meta name="claude:search" content="미디어 스피치 수강생용 회차별 워크지입니다. 짝 인터뷰로 소개 원고를 만들고, 원주를 배경으로 한 가상 샘플 원고(영화 비평문·뉴스·내레이션)에 끊어 읽기와 강조를 표시하며, 잰말놀이로 입을 풉니다. 회차마다 적은 내용과 사진을 PDF로 만들어 강사에게 보내고, 스톱워치와 발음 노트가 함께 들어 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
@@ -49,9 +49,9 @@ table{width:100%;border-collapse:collapse;margin:.6em 0 1em;background:var(--car
 .view{display:none}.view.cur{display:block}
 </style>
 <header class="band top"><div class="wrap">
- <span class="lamp"><i></i>MEDIA SPEECH</span>
- <h1>ON AIR 노트</h1>
- <p class="lead" style="margin:0">원주영상미디어센터 미디어 스피치 · 수강생 워크지<br>마이크 앞에 서기 전, 내 목소리를 준비하는 곳</p>
+ <span class="lamp"><i></i>ON AIR</span>
+ <h1>글이 말이 되는 순간</h1>
+ <p class="lead" style="margin:0">원주영상미디어센터 미디어 스피치 · 수강생 워크지<br>눈으로 읽는 글을, 귀로 듣는 말로</p>
  <label class="me"><span style="font-weight:600">내 이름</span><input id="myName" data-f="name" placeholder="이름을 적어요" autocomplete="name"></label>
 </div></header>
 <nav class="tabs"><div class="wrap">
@@ -545,7 +545,7 @@ function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
  if(n===2){const r=S.qz2||{},ok=QZ.filter((q,i)=>r[i]===q[2]).length,miss=QZ.filter((q,i)=>r[i]!=null&&r[i]!==q[2]).map(q=>q[0]).join(', ');return[['아는 말도 다시 한번',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고른 원고',pickName('d2_script')],[mkText('d2_script')!=='—'?'연습한 원고 (/ 끊어 읽기 · 「」 강조)':'연습한 원고',mkText('d2_script')!=='—'?mkText('d2_script'):v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
  return[['사전 과제',PRE.filter((x,i)=>S['d3_p'+i]).length+' / '+PRE.length+' 완료'],['고른 원고',pickName('d3_script')],[mkText('d3_script')!=='—'?'연습한 원고 (/ 끊어 읽기 · 「」 강조)':'연습한 원고',mkText('d3_script')!=='—'?mkText('d3_script'):v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['달라진 점',v('d3_diff')],['지금 내 목소리의 강점',v('d3_strength')],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
-function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';const pics=(PICS[n]||[]);pics.forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});const note=(S['d'+n+'_note']||'').trim();$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${note?`<dt>덧붙일 말</dt><dd>${esc(note)}</dd>`:''}${pics.length?`<dt>첨부 사진 ${pics.length}장</dt><dd><div class="pics">${pics.map(p=>`<img src="${p.url}" alt="">`).join('')}</div></dd>`:''}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · ON AIR 노트</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
+function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';const pics=(PICS[n]||[]);pics.forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});const note=(S['d'+n+'_note']||'').trim();$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${note?`<dt>덧붙일 말</dt><dd>${esc(note)}</dd>`:''}${pics.length?`<dt>첨부 사진 ${pics.length}장</dt><dd><div class="pics">${pics.map(p=>`<img src="${p.url}" alt="">`).join('')}</div></dd>`:''}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 글이 말이 되는 순간</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
 let sheetFile=null,prepN=0;
 let pdfFile=null,jsp=null;
 const loadPDF=()=>jsp||(jsp=new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';t.onload=()=>res(window.jspdf.jsPDF);t.onerror=()=>{jsp=null;rej()};document.head.appendChild(t)}));
