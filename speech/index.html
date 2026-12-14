@@ -421,12 +421,20 @@ let REC=null;
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())};
 const RECS={};const SLOTDAY={b1:1,r2:2,b3:3,a3:3},SLOTNAME={b1:'1회차 비포',r2:'2회차 리허설',b3:'3회차 비포',a3:'3회차 애프터'};
 function show(r,blob,vid,len,keep){const m=r.querySelector('.media');if(r._url)URL.revokeObjectURL(r._url);const url=r._url=URL.createObjectURL(blob);
- const t=blob.type||'',ext=/mp4|m4a|aac/.test(t)?(vid?'mp4':'m4a'):/webm/.test(t)?'webm':/quicktime/.test(t)?'mov':(vid?'mp4':'m4a');
+ const t=blob.type||'',ext=/wav/.test(t)?'wav':/mp4|m4a|aac/.test(t)?(vid?'mp4':'m4a'):/webm/.test(t)?'webm':/quicktime/.test(t)?'mov':(vid?'mp4':'m4a');
  const nm=((S.name||'').trim()||'내목소리')+'_'+stamp()+'.'+ext;
  m.innerHTML=`<${vid?'video playsinline':'audio'} controls preload="metadata"></${vid?'video':'audio'}><div class="meta">${len?'길이 '+mmss(len):'녹음을 불러왔어요'}</div><div class="rates">${[0.8,1,1.2].map(x=>`<button class="btn" type="button" data-r="${x}">${x}배</button>`).join('')}<a class="btn" href="${url}" download="${esc(nm)}" style="text-decoration:none;display:inline-flex;align-items:center">휴대폰에 저장</a><button class="btn kakao" type="button" data-share="1">강사에게 보내기</button></div><p class="why" style="margin:6px 0 0;font-size:14px">‘강사에게 보내기’ → 카카오톡 → 강사 채팅방을 골라요. 녹음 파일만 가요. 이름과 날짜는 복사돼 있으니 필요하면 대화창에 붙여 넣어요. 녹음은 이 휴대폰에도 보관돼요.</p>`;
  const a=m.querySelector('audio,video');a.src=url;a.onloadedmetadata=()=>{if(!len&&isFinite(a.duration))m.querySelector('.meta').textContent='길이 '+mmss(a.duration)};
  const file=blob instanceof File?blob:new File([blob],nm,{type:blob.type||'audio/mp4'});const sl=r.dataset.slot;if(sl){RECS[sl]={file,len:len||0};if(keep!==false)dbDo('readwrite',st=>st.put({id:'rec_'+sl,day:'rec',slot:sl,blob:file,vid:!!vid,len:len||0})).catch(()=>{})}
  m.querySelector('.rates').onclick=e=>{if(e.target.dataset.r)a.playbackRate=+e.target.dataset.r;if(e.target.dataset.share)share(`[녹음${sl?' · '+SLOTNAME[sl]:''}] ${(S.name||'').trim()} · ${today()}`,[file],e.target)}}
+async function toWav(blob){const AC=window.AudioContext||window.webkitAudioContext,OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC||!OAC)return blob;const ac=new AC();
+ try{const ab=await blob.arrayBuffer();const buf=await new Promise((res,rej)=>{const p=ac.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)});
+  const sr=22050,len=Math.max(1,Math.ceil(buf.duration*sr)),off=new OAC(1,len,sr),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);
+  const out=await new Promise((res,rej)=>{off.oncomplete=e=>res(e.renderedBuffer);const p=off.startRendering();if(p&&p.then)p.then(res,rej)});
+  const d=out.getChannelData(0),n=d.length,v=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+  return new Blob([v],{type:'audio/wav'})}catch(e){return blob}finally{try{ac.close()}catch(e){}}}
 const GH='https://koeunyoung82.github.io/work/speech/';const offSite=()=>location.hostname!=='koeunyoung82.github.io';
 const micMsg=(st,base)=>{st.innerHTML=esc(base)+(offSite()?' 지금 연 화면에서는 마이크가 막혀 있어요. <a href="'+GH+'" target="_blank" rel="noopener" style="color:inherit">이 주소</a>를 Safari나 크롬으로 열어 주세요.':' 카카오톡 안에서 열었다면 Safari나 크롬으로 다시 열어 주세요.')};
 async function recToggle(r,btn){const st=r.querySelector('.recst');
@@ -439,7 +447,7 @@ async function recToggle(r,btn){const st=r.querySelector('.recst');
  const chunks=[],t0=Date.now();mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
  const tick=setInterval(()=>{st.textContent='● 녹음 중 '+fmt(Date.now()-t0)},200);
  mr.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(x=>x.stop());REC=null;btn.textContent='바로 녹음';btn.classList.remove('rec-on');
-  const len=(Date.now()-t0)/1000;st.textContent='녹음 끝! 들어 보고 마음에 들면 휴대폰에 저장해요.';show(r,new Blob(chunks,{type:mr.mimeType||type||'audio/mp4'}),false,len)};
+  const len=(Date.now()-t0)/1000;st.textContent='녹음 파일을 만드는 중…';toWav(new Blob(chunks,{type:mr.mimeType||type||'audio/mp4'})).then(w=>{st.textContent='녹음 끝! 들어 보고 강사에게 보내요.';show(r,w,false,len)})};
  REC={r,mr};mr.start(250);btn.textContent='■ 멈추기';btn.classList.add('rec-on');st.textContent='● 녹음 중 0:00.0'}
 $$('.rec').forEach(r=>{r.innerHTML=`<div class="recb"><button type="button" class="btn main recgo">바로 녹음</button></div><p class="recst" style="margin:8px 0 0;font-weight:600;color:var(--red);min-height:1.6em"></p><div class="recb" style="margin-top:2px"><label class="btn">얼굴과 함께 녹화<input type="file" accept="video/*" capture="user"></label><label class="btn">파일 고르기<input type="file" accept="audio/*,video/*"></label></div><div class="media"></div>`;
  r.querySelector('.recgo').onclick=e=>recToggle(r,e.currentTarget);
