@@ -111,10 +111,10 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
  <h2>2회차 · 정확하게, 내 말로</h2>
  <p class="lead">바르게 읽는 법을 익히고, 긴 글을 귀에 들리는 1분 원고로 바꿔 읽어요.</p>
 
- <div class="step"><span class="no">1교시</span><h3>발음 맞히기</h3>
-  <p class="lead" style="font-size:15px">소리 내어 읽은 다음 카드를 눌러 정답을 봐요. 맞혔는지 스스로 표시해요. 자세한 설명은 '발음 노트' 탭에 있어요.</p>
-  <div class="qz" id="qz"></div>
-  <p class="meter" id="qzScore"></p>
+ <div class="step"><span class="no">1교시</span><h3>아는 말도 다시 한번</h3>
+  <p class="lead" style="font-size:15px">점수를 보려는 게 아니에요. 아는 말도 원고에서는 틀리게 읽을 수 있어요. 소리 내어 읽어 보고, 바른 소리를 골라 확인해 봐요. 자세한 설명은 '발음 노트' 탭에 있어요.</p>
+  <div id="qz"></div>
+  <div id="qzScore"></div>
   <ul class="check" style="margin-top:8px"><li><label><input type="checkbox" data-f="d2_face">같은 문장을 무표정으로 한 번, 웃으며 한 번 읽어 봤어요. 표정이 목소리에 묻어나는 걸 들었어요.</label></li></ul>
  </div>
 
@@ -486,11 +486,28 @@ $('#sents').innerHTML=SEN.map((s,i)=>`<div class="sent"><div class="mkbox"></div
 $$('#sents .sent').forEach((el,i)=>{marker(el.querySelector('.mkbox'),SEN[i][0],'ex'+i);el.querySelector('.sh').onclick=e=>{el.classList.toggle('open');e.target.textContent=el.classList.contains('open')?'예시 닫기':'예시 보기'}});
 
 /* 2회차 발음 맞히기 */
-const QZ=[['닭이','달기'],['흙도','흑또'],['같이','가치'],['밭에','바테'],['온라인','온나인'],['생산량','생산냥'],['대통령','대:통녕'],['색연필','생년필'],['6월','유월'],['45km','사십오 킬로미터'],['0.5%','영 점 오 퍼센트'],['눈 (내리는 눈)','눈: (길게)']];
-$('#qz').innerHTML=`<style>.qz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.qc{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}.qc .q{font:800 20px "Gothic A1",sans-serif}.qc .a{color:var(--blue);font-weight:600;min-height:1.6em;margin:4px 0}.qc .ox{display:flex;gap:6px;justify-content:center}.qc .ox button{-webkit-appearance:none;min-width:44px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer}.qc .ox button.on{background:var(--ink);color:var(--bg)}.qc .rv{-webkit-appearance:none;border:1.5px dashed var(--line);background:none;color:var(--sub);border-radius:10px;min-height:40px;width:100%;cursor:pointer;font-size:14px}</style>`+QZ.map((q,i)=>`<div class="qc" data-i="${i}"><div class="q">${q[0]}</div><div class="a"></div><div class="ox" hidden><button type="button" data-o="1">O</button><button type="button" data-o="0">X</button></div><button type="button" class="rv">정답 보기</button></div>`).join('');
-function paintQz(){const r=S.qz||{};$$('.qc').forEach(c=>{const i=c.dataset.i,v=r[i];if(v!=null){c.querySelector('.a').textContent='['+QZ[i][1]+']';c.querySelector('.ox').hidden=false;c.querySelector('.rv').hidden=true;c.querySelectorAll('.ox button').forEach(b=>b.classList.toggle('on',v!==''&&b.dataset.o===String(v)))}});
- const vals=Object.values(r).filter(v=>v!=='');$('#qzScore').innerHTML=vals.length?`<span><b>${vals.filter(v=>v==1).length} / ${QZ.length}</b> 맞혔어요</span>`:''}
-$('#qz').onclick=e=>{const c=e.target.closest('.qc');if(!c)return;S.qz=S.qz||{};const i=c.dataset.i;if(e.target.classList.contains('rv')){S.qz[i]=S.qz[i]??''}else if(e.target.dataset.o!=null){S.qz[i]=+e.target.dataset.o}else return;save();paintQz()};paintQz();
+const QZ=[
+ ['닭이',['[다기]','[달기]','[닥이]'],1,'모음 앞에서는 겹받침 둘 다 살아나요.'],
+ ['흙도',['[흑또]','[흘도]','[흑도]'],0,'자음 앞에서는 하나만 남고 뒤가 된소리가 돼요.'],
+ ['같이',['[가티]','[갇이]','[가치]'],2,'받침 ㅌ 뒤에 ㅣ가 오면 [치]가 돼요(구개음화).'],
+ ['밭에',['[바테]','[바체]','[바세]'],0,'ㅣ가 아니면 받침을 그대로 넘겨요.'],
+ ['읽고',['[익꼬]','[일꼬]','[일고]'],1,'ㄺ 뒤에 ㄱ이 오면 [ㄹ]로 남는 예외예요.'],
+ ['신라',['[신나]','[신라]','[실라]'],2,'쪼갤 수 없는 말의 ㄴ+ㄹ은 [ㄹㄹ]이에요.'],
+ ['생산량',['[생산냥]','[생살량]','[생산량]'],0,'두 말이 붙은 말의 ㄴ+ㄹ은 [ㄴㄴ]이에요.'],
+ ['대통령',['[대통령]','[대:통녕]','[대통영]'],1,'ㅇ 뒤의 ㄹ은 [ㄴ]으로 읽어요.'],
+ ['색연필',['[새견필]','[색연필]','[생년필]'],2,'두 말 사이에 ㄴ이 더해지고 ㄱ이 [ㅇ]이 돼요.'],
+ ['6월',['[육월]','[유월]','[륙월]'],1,'6월과 10월은 받침을 빼고 유월, 시월이에요.'],
+ ['45km',['[마흔다섯 킬로미터]','[사십오 킬로미터]'],1,'외래어 단위 앞에서는 한자어 숫자를 써요.'],
+ ['0.5%',['[공 점 오 프로]','[영 점 오 프로]','[영 점 오 퍼센트]'],2,'수치는 ‘영’, 단위는 ‘퍼센트’로 읽어요.'],
+ ['눈 (내리는 눈)',['짧게 [눈]','길게 [눈:]'],1,'하늘에서 내리는 눈은 길게, 보는 눈은 짧게예요.'],
+ ['효과',['[효:과]만 맞아요','[효:꽈]만 맞아요','둘 다 맞아요'],2,'2017년부터 [효:과]와 [효:꽈] 둘 다 표준이에요.']];
+$('#qz').innerHTML=`<style>#qz{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.qc{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px}.qc .q{font:800 22px "Gothic A1",sans-serif;margin-bottom:8px}.qc .op{display:grid;gap:6px}.qc .op button{-webkit-appearance:none;text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}.qc .op button.ok{border-color:var(--blue);background:var(--blue);color:#fff}.qc .op button.no{border-color:var(--red);color:var(--red);text-decoration:line-through}.qc .ex{font-size:14px;color:var(--sub);margin:8px 0 0;min-height:1.4em}.qc.done-ok{border-color:var(--blue)}.qc.done-no{border-color:var(--red)}#qzScore{margin-top:14px}.qzbox{background:var(--soft);border-radius:14px;padding:14px 16px}.qzbox b{font:800 22px "Gothic A1",sans-serif}</style>`+QZ.map((q,i)=>`<div class="qc" data-i="${i}"><div class="q">${q[0]}</div><div class="op">${q[1].map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('')}</div><p class="ex"></p></div>`).join('');
+function paintQz(){const r=S.qz2||{};$$('.qc').forEach(c=>{const i=+c.dataset.i,q=QZ[i],v=r[i];c.classList.remove('done-ok','done-no');c.querySelectorAll('.op button').forEach((b,j)=>{b.classList.remove('ok','no');b.disabled=v!=null;if(v!=null){if(j===q[2])b.classList.add('ok');else if(j===v)b.classList.add('no')}});
+  c.querySelector('.ex').textContent=v==null?'':(v===q[2]?'맞아요. ':'다시 보기: ')+q[3];if(v!=null)c.classList.add(v===q[2]?'done-ok':'done-no')});
+ const done=Object.keys(r).length,ok=QZ.filter((q,i)=>r[i]===q[2]).length,miss=QZ.filter((q,i)=>r[i]!=null&&r[i]!==q[2]).map(q=>q[0]);
+ $('#qzScore').innerHTML=done?`<div class="qzbox"><p style="margin:0"><b>${QZ.length}문제 중 ${ok}개</b> 맞혔어요${done<QZ.length?` · ${QZ.length-done}문제 남았어요`:''}</p><p style="margin:6px 0 0;font-size:15px;color:var(--sub)">점수보다 중요한 건, 아는 말도 원고에서 다시 확인하는 습관이에요.${miss.length?' 헷갈린 말('+miss.map(esc).join(', ')+')은 내 원고에서 찾아 [ ]로 바른 소리를 적어 두세요.':''}</p><button type="button" class="btn sm" id="qzReset" style="margin-top:10px">다시 풀기</button></div>`:''}
+$('#qz').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const i=+b.closest('.qc').dataset.i;S.qz2=S.qz2||{};S.qz2[i]=+b.dataset.o;save();paintQz()};
+$('#qzScore').onclick=e=>{if(e.target.id==='qzReset'){S.qz2={};save();paintQz()}};paintQz();
 
 /* 잰말놀이 */
 const TW=[['간장 공장 공장장은 강 공장장이고 된장 공장 공장장은 공 공장장이다.','ㅇ 받침, 비슷한 말 구별하기'],
@@ -508,7 +525,7 @@ $('#twList').innerHTML=TW.map((t,i)=>`<div class="twc" data-i="${i}"><p class="t
 const today=()=>{const d=new Date();return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
 function items(n){const v=k=>(S[k]||'').toString().trim()||'—';
  if(n===1){const st=(S.d1_stars||[]).map((x,i)=>STAR[i][0]+' '+(x||'-')).join(' · ')||'—';return[['짝 이름',v('d1_pn')],['인터뷰 답',S.d1_qs.map(id=>{const q=QB.find(x=>x[0]===id);return q&&(S.d1_qa[id]||'').trim()?q[1]+' '+S.d1_qa[id].trim():''}).filter(Boolean).join('\n')||'—'],['짝 소개 원고',v('d1_intro')],['어제목표 자가 점수',st],['3회차가 끝나면 나는',v('d1_goal')],['오늘 배운 한 문장',v('d1_learn')]]}
- if(n===2){const r=S.qz||{},ok=Object.values(r).filter(x=>x==1).length,miss=QZ.filter((q,i)=>r[i]===0).map(q=>q[0]).join(', ');return[['발음 맞히기',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고치기 원칙 체크',RULES.filter((x,i)=>S['d2_r'+i]).length+' / '+RULES.length],['내 1분 원고',v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
+ if(n===2){const r=S.qz2||{},ok=QZ.filter((q,i)=>r[i]===q[2]).length,miss=QZ.filter((q,i)=>r[i]!=null&&r[i]!==q[2]).map(q=>q[0]).join(', ');return[['아는 말도 다시 한번',ok+' / '+QZ.length+(miss?' (헷갈린 말: '+miss+')':'')],['고치기 원칙 체크',RULES.filter((x,i)=>S['d2_r'+i]).length+' / '+RULES.length],['내 1분 원고',v('d2_script')],['원고 분량',((S.d2_script||'').replace(/\s/g,'').length)+'자'],['오늘 배운 한 문장',v('d2_learn')]]}
  return[['사전 과제',PRE.filter((x,i)=>S['d3_p'+i]).length+' / '+PRE.length+' 완료'],['내 1분 30초 원고',v('d3_script')],['세 번 읽은 시간',[1,2,3].map(i=>S['d3_t'+i]||'-').join(' / ')],['달라진 점',v('d3_diff')],['지금 내 목소리의 강점',v('d3_strength')],['소감 한 문장',v('d3_learn')]]}
 let curSub=1;
 function openSheet(n){curSub=n;const name=(S.name||'').trim()||'이름 없음';const pics=(PICS[n]||[]);pics.forEach(p=>{if(!p.url)p.url=URL.createObjectURL(p.blob)});const note=(S['d'+n+'_note']||'').trim();$('#paper').innerHTML=`<div class="hd"><h4>${n}회차 워크지</h4><span>${esc(name)}<br>${today()}</span></div><dl>${items(n).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}${note?`<dt>덧붙일 말</dt><dd>${esc(note)}</dd>`:''}${pics.length?`<dt>첨부 사진 ${pics.length}장</dt><dd><div class="pics">${pics.map(p=>`<img src="${p.url}" alt="">`).join('')}</div></dd>`:''}</dl><div class="ft">원주영상미디어센터 미디어 스피치 · 내 목소리 연습장</div>`;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;mini();prepImg()}
