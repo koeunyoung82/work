@@ -324,7 +324,7 @@ body.hide .p:not(.show)::after{content:"눌러 보기";position:absolute;inset:0
 <footer class="band" style="border-top:1px solid var(--line);color:var(--sub);font-size:15px"><div class="wrap">원주영상미디어센터 미디어 스피치 · 강사 고은영<br>적은 내용은 이 휴대폰에만 저장돼요. 같은 휴대폰, 같은 앱으로 열어야 이어서 쓸 수 있어요.</div></footer>
 
 <div class="sheet" id="manual" role="dialog" aria-label="직접 복사"><div class="paper"><h4 style="margin:0 0 8px;font:800 18px 'Gothic A1',sans-serif">아래 글을 복사해요</h4><p style="margin:0 0 8px;color:#5d5a55">칸을 길게 눌러 '전체 선택' → '복사'를 누르고 카톡에 붙여 넣어요.</p><textarea id="manualTxt" readonly style="width:100%;min-height:240px;font-size:16px;border:1px solid #ccc;border-radius:10px;padding:10px;color:#18181b;background:#fff"></textarea></div><div class="acts"><button class="btn" id="xManual">닫기</button></div></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><div class="acts"><button class="btn main" id="shSheet">PDF로 카톡 보내기</button><button class="btn" id="recSheet">녹음 보내기</button><button class="btn" id="pdfSheet">PDF 저장</button><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div><p class="hint">'PDF로 카톡 보내기'를 누르고 카카오톡 → 강사 채팅방을 골라요. 녹음은 '녹음 보내기'로 따로 보내요. 첨부 사진도 PDF 뒤쪽에 함께 들어가요. 공유 창이 안 뜨면 'PDF 저장' 후 카톡에서 파일로 보내요.</p></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="제출 화면"><div class="paper" id="paper"></div><div class="acts"><button class="btn main" id="shSheet">PDF로 카톡 보내기</button><button class="btn" id="recSheet">녹음 보내기</button><button class="btn" id="pdfSheet">PDF 저장</button><button class="btn" id="cpSheet">글로 복사</button><button class="btn" id="xSheet">닫기</button></div><p class="hint">'PDF로 카톡 보내기'를 누르고 카카오톡 → 강사 채팅방을 골라요. 녹음은 '녹음 보내기'로 따로 보내요. 적은 글은 자동으로 복사되니 필요하면 대화창에 붙여 넣어요. 첨부 사진도 PDF 뒤쪽에 함께 들어가요. 공유 창이 안 뜨면 'PDF 저장' 후 카톡에서 파일로 보내요.</p></div>
 
 <script>
 {
@@ -341,8 +341,11 @@ function manual(text){$('#manualTxt').value=text;$('#manual').classList.add('ope
 function copy(text,btn){if(syncCopy(text)){toast(btn,'복사했어요');return}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast(btn,'복사했어요'),()=>manual(text));else manual(text)}
 
 let h2c=null;const loadH2C=()=>h2c||(h2c=new Promise((res,rej)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';t.onload=()=>res(window.html2canvas);t.onerror=()=>{h2c=null;rej()};document.head.appendChild(t)}));
-async function share(text,files,btn){syncCopy(text);const data={text};if(files&&files.length&&navigator.canShare){try{if(navigator.canShare({files}))data.files=files}catch(e){}}
- if(navigator.share){try{await navigator.share(data)}catch(e){if(!(e&&e.name==='AbortError'))manual(text)}return}
+async function share(text,files,btn){syncCopy(text);
+ if(files&&files.length){let ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files}))}catch(e){}
+  if(ok){try{await navigator.share({files})}catch(e){if(!(e&&e.name==='AbortError')){files.forEach(f=>saveFile(f,btn));setTimeout(()=>toast(btn,'파일로 저장했어요. 카톡에서 파일로 보내요'),50)}}return}
+  files.forEach(f=>saveFile(f,btn));setTimeout(()=>toast(btn,'파일로 저장했어요. 카톡에서 파일로 보내요'),50);return}
+ if(navigator.share){try{await navigator.share({text})}catch(e){if(!(e&&e.name==='AbortError'))manual(text)}return}
  copy(text,btn)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copyf]');if(!b)return;const t=($(`[data-f="${b.dataset.copyf}"]`).value||'').trim();if(!t){toast(b,'복사할 글이 없어요');return}copy(t,b)});
 document.addEventListener('click',async e=>{const p=e.target.closest('[data-paste]'),c=e.target.closest('[data-clear]');const k=(p||c||{}).dataset;if(!k)return;const key=p?p.dataset.paste:c.dataset.clear,ta=$(`[data-f="${key}"]`);
@@ -420,7 +423,7 @@ const RECS={};const SLOTDAY={b1:1,r2:2,b3:3,a3:3},SLOTNAME={b1:'1회차 비포',
 function show(r,blob,vid,len,keep){const m=r.querySelector('.media');if(r._url)URL.revokeObjectURL(r._url);const url=r._url=URL.createObjectURL(blob);
  const t=blob.type||'',ext=/mp4|m4a|aac/.test(t)?(vid?'mp4':'m4a'):/webm/.test(t)?'webm':/quicktime/.test(t)?'mov':(vid?'mp4':'m4a');
  const nm=((S.name||'').trim()||'내목소리')+'_'+stamp()+'.'+ext;
- m.innerHTML=`<${vid?'video playsinline':'audio'} controls preload="metadata"></${vid?'video':'audio'}><div class="meta">${len?'길이 '+mmss(len):'녹음을 불러왔어요'}</div><div class="rates">${[0.8,1,1.2].map(x=>`<button class="btn" type="button" data-r="${x}">${x}배</button>`).join('')}<a class="btn" href="${url}" download="${esc(nm)}" style="text-decoration:none;display:inline-flex;align-items:center">휴대폰에 저장</a><button class="btn kakao" type="button" data-share="1">강사에게 보내기</button></div><p class="why" style="margin:6px 0 0;font-size:14px">‘강사에게 보내기’ → 카카오톡 → 강사 채팅방을 골라요. 녹음은 이 휴대폰에도 보관돼요.</p>`;
+ m.innerHTML=`<${vid?'video playsinline':'audio'} controls preload="metadata"></${vid?'video':'audio'}><div class="meta">${len?'길이 '+mmss(len):'녹음을 불러왔어요'}</div><div class="rates">${[0.8,1,1.2].map(x=>`<button class="btn" type="button" data-r="${x}">${x}배</button>`).join('')}<a class="btn" href="${url}" download="${esc(nm)}" style="text-decoration:none;display:inline-flex;align-items:center">휴대폰에 저장</a><button class="btn kakao" type="button" data-share="1">강사에게 보내기</button></div><p class="why" style="margin:6px 0 0;font-size:14px">‘강사에게 보내기’ → 카카오톡 → 강사 채팅방을 골라요. 녹음 파일만 가요. 이름과 날짜는 복사돼 있으니 필요하면 대화창에 붙여 넣어요. 녹음은 이 휴대폰에도 보관돼요.</p>`;
  const a=m.querySelector('audio,video');a.src=url;a.onloadedmetadata=()=>{if(!len&&isFinite(a.duration))m.querySelector('.meta').textContent='길이 '+mmss(a.duration)};
  const file=blob instanceof File?blob:new File([blob],nm,{type:blob.type||'audio/mp4'});const sl=r.dataset.slot;if(sl){RECS[sl]={file,len:len||0};if(keep!==false)dbDo('readwrite',st=>st.put({id:'rec_'+sl,day:'rec',slot:sl,blob:file,vid:!!vid,len:len||0})).catch(()=>{})}
  m.querySelector('.rates').onclick=e=>{if(e.target.dataset.r)a.playbackRate=+e.target.dataset.r;if(e.target.dataset.share)share(`[녹음${sl?' · '+SLOTNAME[sl]:''}] ${(S.name||'').trim()} · ${today()}`,[file],e.target)}}
